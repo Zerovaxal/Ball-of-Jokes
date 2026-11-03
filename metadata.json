@@ -1,0 +1,9 @@
+{
+    "id": "ball_of_jokes",
+    "name": "Ball of Jokes",
+    "author": ["Zerovaxal"],
+    "description": "What if Merged jokers were actually balanced... That is what this mod tries to answer along with other new aditions.",
+    "prefix": "ball_of",
+    "main_file": "main.lua",
+    "version": "0.0.1"
+}

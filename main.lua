@@ -1,0 +1,1 @@
+assert(SMODS.load_file("ball_of_jokes/jokers.lua"))()
