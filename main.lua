@@ -1,15 +1,39 @@
 --#region atlases
 SMODS.Atlas {
-    key = 'j',
-    path = 'SPRITESHEET.png',
+    key = 'jokersball',
+    path = 'SPRITESHEET_J.png',
+    px = 71,
+    py = 95
+}
+SMODS.Atlas {
+    key = 'enhncementsball',
+    path = 'SPRITESHEET_E.png',
+    px = 71,
+    py = 95
+}
+SMODS.Atlas {
+    key = 'spectralsball',
+    path = 'SPRITESHEET_S.png',
     px = 71,
     py = 95
 }
 --#endregion
 
 --#region file loading
+local functions_ball = SMODS.NFS.getDirectoryItems(SMODS.current_mod.path .. "ball_of_jokes/functions")
+for _, file in ipairs(functions_ball) do
+    assert(SMODS.load_file("ball_of_jokes/functions/" .. file))()
+end
 local jokers_ball = SMODS.NFS.getDirectoryItems(SMODS.current_mod.path .. "ball_of_jokes/jokers")
 for _, file in ipairs(jokers_ball) do
     assert(SMODS.load_file("ball_of_jokes/jokers/" .. file))()
+end
+local enhncements_ball = SMODS.NFS.getDirectoryItems(SMODS.current_mod.path .. "ball_of_jokes/enhancements")
+for _, file in ipairs(enhncements_ball) do
+    assert(SMODS.load_file("ball_of_jokes/enhancements/" .. file))()
+end
+local spectrals_ball = SMODS.NFS.getDirectoryItems(SMODS.current_mod.path .. "ball_of_jokes/spectrals")
+for _, file in ipairs(spectrals_ball) do
+    assert(SMODS.load_file("ball_of_jokes/spectrals/" .. file))()
 end
 --#endregion

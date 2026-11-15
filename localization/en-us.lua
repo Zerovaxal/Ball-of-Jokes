@@ -4,31 +4,65 @@ return {
             j_ballof_j1 = {
                 name = 'When Stars Align',
                 text = {
-                    'When a boss blind is defeated',
-                    'upgrade most played hand',
-                    'by #1# level.'
+                    'When a {C:attention}Boss Blind{} is defeated',
+                    'upgrade most played hand.'
                 }
             },
             j_ballof_j2 = {
                 name = 'Forbiden Ritual',
                 text = {
                     {
-                        'When a {C:clubs}Club{} card',
-                        'is scored {C:money}+#1#${}. Increase by #2#',
-                        'when a {C:clubs}Club{} card is scored.'
-                    },{
-                        '{C:inactive}(Resets at the end of round){}'
+                        'When sold during blind or pack:',
+                        '{C:blue}#1#{} hands, destroy all cards',
+                        'held in hand, create a {C:attention}Philosopher Stone{}.',
+                        'Create {C:attention}Soul Bond{}.'
                     }
                 }
             },
             j_ballof_j3 = {
+                name = 'Soul Bond',
+                text = {
+                    {
+                        'All {C:attention}Philosopher Stones{} are {C:attention}face{} cards and count as all auits,',
+                        "can't be debuffed, or {C:red}gotten rid off{}.",
+                        'When sold destroy all {C:attention}Philosopher Stones{} in deck.'
+                    }
+                }
+            },
+            j_ballof_j4 = {
                 name = 'Automation',
                 text = {
                     {
-                        'When a {C:clubs}Club{} card',
+                        'If a played hand contains',
+                        '4 or fewer cards, make all',
+                        'played {C:attention}numbered{} cards {C:attention}Steel{}.'
                     }
                 }
             }
+        },
+        Enhanced = {
+            m_ballof_e1 = {
+                name = 'Philosopher Stone',
+                text = {
+                    'No rank or suit.',
+                    'When scored {C:chips}+#1#{} Chips and {X:mult,C:white}X#2#{} Mult,',
+                    '{X:mult,C:white}X#3#{} Mult and {C:money}+#4#${}',
+                    'at the end of round in hand.'
+                }
+            }
+        },
+        Spectral = {
+            c_ballof_s1 = {
+                name = 'Gates',
+                text = {
+                    'Add {C:attention}Philosopher Stone{} to deck'
+                }
+            }
+        }
+    },
+    misc = {
+        dictionary = {
+            ball_sacrafice = 'Exchange!'
         }
     }
 }
