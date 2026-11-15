@@ -9,7 +9,7 @@ return {
                 }
             },
             j_ballof_j2 = {
-                name = 'Forbiden Ritual',
+                name = 'Forbidden Ritual',
                 text = {
                     {
                         'When sold during blind or pack:',
@@ -23,7 +23,7 @@ return {
                 name = 'Soul Bond',
                 text = {
                     {
-                        'All {C:attention}Philosopher Stones{} are {C:attention}face{} cards and count as all auits,',
+                        'All {C:attention}Philosopher Stones{} are {C:attention}face{} cards and count as all suits,',
                         "can't be debuffed, or {C:red}gotten rid off{}.",
                         'When sold destroy all {C:attention}Philosopher Stones{} in deck.'
                     }
@@ -55,7 +55,7 @@ return {
             c_ballof_s1 = {
                 name = 'Gates',
                 text = {
-                    'Add {C:attention}Philosopher Stone{} to deck'
+                    'Add {C:attention}Philosopher Stone{} to deck.'
                 }
             }
         }
