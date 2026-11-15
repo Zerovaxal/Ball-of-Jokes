@@ -6,6 +6,13 @@ SMODS.Consumable {
         x = 0,
         y = 0
     },
+    loc_vars = function(self, info_queue, card)
+        info_queue[#info_queue + 1] = G.P_CENTERS.m_ballof_e1
+        return {
+            vars = {
+            }
+        }
+    end,
     hidden = true,
     soul_set = 'Playing Card',
     use = function(self, card, area, copier)
