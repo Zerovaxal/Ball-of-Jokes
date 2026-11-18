@@ -1,0 +1,44 @@
+SMODS.Joker {
+    key = 'j5',
+    atlas = 'jokersball',
+    blueprint_compat = false,
+    pos = {
+        x = 4,
+        y = 0
+    },
+    config = {
+        extra = {
+            hands = 2,
+            handsize = -2,
+            antihandsize = 0,
+            type = 'Full House'
+        }
+    },
+    rarity = 3,
+    cost = 6,
+    loc_vars = function(self, info_queue, card)
+        info_queue[#info_queue + 1] = G.P_CENTERS.m_steel
+        return {
+            vars = {
+                card.ability.extra.hands,
+                card.ability.extra.handsize,
+                localize(card.ability.extra.type, 'poker_hands')
+            }
+        }
+    end,
+    calculate = function(self, card, context)
+        if context.joker_main and not context.blueprint then
+            if next(context.poker_hands[card.ability.extra.type]) then
+                ease_hands_played(card.ability.extra.hands)
+            end
+        end
+        if context.scoring_name == card.ability.extra.type and context.joker_main and not context.blueprint then
+            G.hand:change_size(card.ability.extra.handsize)
+            card.ability.extra.antihandsize = card.ability.extra.antihandsize - card.ability.extra.handsize
+        end
+        if context.end_of_round and context.game_over == false and context.main_eval and not context.blueprint then
+            G.hand:change_size(card.ability.extra.antihandsize)
+            card.ability.extra.antihandsize = 0
+        end
+    end
+}

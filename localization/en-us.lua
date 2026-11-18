@@ -38,6 +38,17 @@ return {
                         'played {C:attention}numbered{} cards {C:attention}Steel{}.'
                     }
                 }
+            },
+            j_ballof_j5 = {
+                name = 'Double Triple Combo',
+                text = {
+                    {
+                        'If a played hand contains a {C:attention}#3#{}:',
+                        '{C:blue}+#1#{} Hands this round.',
+                        'If a played hand is a {C:attention}#3#{}:',
+                        '{C:attention}#2#{} Handsize this round.'
+                    }
+                }
             }
         },
         Enhanced = {
@@ -46,8 +57,8 @@ return {
                 text = {
                     'No rank or suit.',
                     'When scored {C:chips}+#1#{} Chips and {X:mult,C:white}X#2#{} Mult,',
-                    '{X:mult,C:white}X#3#{} Mult and {C:money}+#4#${}',
-                    'at the end of round in hand.'
+                    '{X:mult,C:white}X#3#{} Mult if held in hand.',
+                    '{C:money}+#4#${} at the end of round in hand.'
                 }
             }
         },
