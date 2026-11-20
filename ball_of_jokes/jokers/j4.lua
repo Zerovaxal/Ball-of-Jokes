@@ -7,20 +7,22 @@ SMODS.Joker {
     },
     config = {
         extra = {
+            allow = true,
+            text = 'Active!'
         }
     },
     rarity = 2,
-    cost = 8,
+    cost = 7,
     loc_vars = function(self, info_queue, card)
         info_queue[#info_queue + 1] = G.P_CENTERS.m_steel
         return {
         }
     end,
     calculate = function(self, card, context)
-        if context.before and not context.blueprint and #context.full_hand <= 4 then
+        if context.before and not context.blueprint and card.ability.extra.allow then
             local cards = 0
-            for _, scored in ipairs (context.full_hand) do
-                if not scored:is_face() and not scored.get_id() == 14 then
+            for _, scored in ipairs (context.scoring_hand) do
+                if not scored:is_face() then
                     cards = cards + 1
                     scored:set_ability('m_steel', nil, true)
                     G.E_MANAGER:add_event(Event({
@@ -32,11 +34,21 @@ SMODS.Joker {
                 end
             end
             if cards > 0 then
+                card.ability.extra.allow = false
+                card.ability.extra.text = 'Inactive!'
                 return {
                     message = 'Machine!',
                     colour = G.C.RED
                 }
             end
+        end
+        if context.end_of_round and context.game_over == false and context.main_eval and not context.blueprint and not card.ability.extra.allow then
+            card.ability.extra.allow = true
+            card.ability.extra.text = 'Active!'
+            return {
+                message = localize('k_reset'),
+                colour = G.C.RED
+            }
         end
     end
 }

@@ -12,7 +12,7 @@ SMODS.Enhancement {
             hand = 1.5,
             mult = 2,
             check = 0,
-            check2 = 0
+            check2 = true
         }
     },
     default_weight = 0,
@@ -28,8 +28,7 @@ SMODS.Enhancement {
     end,
     replace_base_card = true,
     no_rank = true,
-    no_suit = find_joker('j_ballof_j3') == false,
-    any_suit = find_joker('j_ballof_j3') == true,
+    no_suit = true,
     always_scores = true,
     in_pool = function(self)
         return false

@@ -17,7 +17,6 @@ SMODS.Joker {
     rarity = 3,
     cost = 6,
     loc_vars = function(self, info_queue, card)
-        info_queue[#info_queue + 1] = G.P_CENTERS.m_steel
         return {
             vars = {
                 card.ability.extra.hands,
@@ -36,7 +35,7 @@ SMODS.Joker {
             G.hand:change_size(card.ability.extra.handsize)
             card.ability.extra.antihandsize = card.ability.extra.antihandsize - card.ability.extra.handsize
         end
-        if context.end_of_round and context.game_over == false and context.main_eval and not context.blueprint then
+        if ((context.end_of_round and context.game_over == false) or context.selling_self) and context.main_eval and not context.blueprint then
             G.hand:change_size(card.ability.extra.antihandsize)
             card.ability.extra.antihandsize = 0
         end

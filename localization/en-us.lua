@@ -23,7 +23,7 @@ return {
                 name = 'Soul Bond',
                 text = {
                     {
-                        'All {C:attention}Philosopher Stones{} are {C:attention}face{} cards and count as all suits,',
+                        'All {C:attention}Philosopher Stones{} are {C:attention}face{} cards,',
                         "can't be debuffed, or {C:red}gotten rid off{}.",
                         'When sold destroy all {C:attention}Philosopher Stones{} in deck.'
                     }
@@ -33,9 +33,8 @@ return {
                 name = 'Automation',
                 text = {
                     {
-                        'If a played hand contains',
-                        '4 or fewer cards, make all',
-                        'played {C:attention}numbered{} cards {C:attention}Steel{}.'
+                        'Once per round:',
+                        'Make all scored {C:attention}numbered{} cards {C:attention}Steel{}.'
                     }
                 }
             },
@@ -47,6 +46,17 @@ return {
                         '{C:blue}+#1#{} Hands this round.',
                         'If a played hand is a {C:attention}#3#{}:',
                         '{C:attention}#2#{} Handsize this round.'
+                    }
+                }
+            },
+            j_ballof_j6 = {
+                name = 'Straight Line Test',
+                text = {
+                    {
+                        "If a played hand",
+                        "doesn't contain a {C:attention}#2#{}:",
+                        '{C:attention}+#1#{} Handsize this round,',
+                        "hand doesn't score"
                     }
                 }
             }
@@ -73,7 +83,8 @@ return {
     },
     misc = {
         dictionary = {
-            ball_sacrafice = 'Exchange!'
+            ball_sacrafice = 'Exchange!',
+            inactive = 'Active!'
         }
     }
 }
