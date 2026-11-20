@@ -34,7 +34,7 @@ return {
                 text = {
                     {
                         'Once per round:',
-                        'Make all scored {C:attention}numbered{} cards {C:attention}Steel{}.'
+                        'Make all scored {C:attention}non-face{} cards {C:attention}Steel{}.'
                     }
                 }
             },
@@ -56,7 +56,7 @@ return {
                         "If a played hand",
                         "doesn't contain a {C:attention}#2#{}:",
                         '{C:attention}+#1#{} Handsize this round,',
-                        "hand doesn't score"
+                        "hand doesn't score."
                     }
                 }
             }
