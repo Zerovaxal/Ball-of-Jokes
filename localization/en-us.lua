@@ -53,14 +53,16 @@ return {
                 name = 'Straight Line Test',
                 text = {
                     {
-                        '{C:blue}+#3# {}Hand when Blind is selected.',
-                        "If a played hand doesn't contain a {C:attention}#2#{}:",
-                        "{C:attention}+#1#{} Handsize this round, hand doesn't score."
+                        '{C:blue}+#3# {}Hands.',
+                        "If a played hand doesn't",
+                        "contain a {C:attention}#2#{}:",
+                        "{C:attention}+#1#{} Handsize this round,",
+                        "hand doesn't score."
                     }
                 }
             },
             j_ballof_j7 = {
-                name = 'Le Toilet',
+                name = 'Fontaine',
                 text = {
                     {
                         'When a {C:attention}Wild{} card',

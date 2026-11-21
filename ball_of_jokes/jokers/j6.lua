@@ -25,10 +25,17 @@ SMODS.Joker {
             }
         }
     end,
-    calculate = function(self, card, context)
-        if context.setting_blind then
-            ease_hands_played(card.ability.extra.hands)
+    add_to_deck = function(self, card, from_debuff)
+        G.GAME.round_resets.hands = G.GAME.round_resets.hands + card.ability.extra.hands
+        ease_hands_played(card.ability.extra.hands)
+    end,
+    remove_from_deck = function(self, card, from_debuff)
+        G.GAME.round_resets.hands = G.GAME.round_resets.hands - card.ability.extra.hands
+        if G.GAME.round_resets.hands >= 1 then
+            ease_hands_played(-card.ability.extra.hands)
         end
+    end,
+    calculate = function(self, card, context)
         if context.debuffed_hand and not context.blueprint then
             if not next(context.poker_hands[card.ability.extra.type]) then
                 G.hand:change_size(card.ability.extra.handsize)
