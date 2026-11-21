@@ -10,7 +10,8 @@ SMODS.Joker {
         extra = {
             handsize = 2,
             antihandsize = 0,
-            type = 'Straight'
+            type = 'Straight',
+            hands = 1
         }
     },
     rarity = 2,
@@ -19,15 +20,23 @@ SMODS.Joker {
         return {
             vars = {
                 card.ability.extra.handsize,
-                localize(card.ability.extra.type, 'poker_hands')
+                localize(card.ability.extra.type, 'poker_hands'),
+                card.ability.extra.hands
             }
         }
     end,
     calculate = function(self, card, context)
+        if context.setting_blind then
+            ease_hands_played(card.ability.extra.hands)
+        end
         if context.debuffed_hand and not context.blueprint then
             if not next(context.poker_hands[card.ability.extra.type]) then
                 G.hand:change_size(card.ability.extra.handsize)
                 card.ability.extra.antihandsize = card.ability.extra.antihandsize - card.ability.extra.handsize
+                return {
+                    message = 'Close!',
+                    colour = G.C.ATTENTION
+                }
             end
         end
         if context.debuff_hand then

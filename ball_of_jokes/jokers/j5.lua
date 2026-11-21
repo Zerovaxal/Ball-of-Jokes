@@ -29,6 +29,10 @@ SMODS.Joker {
         if context.joker_main and not context.blueprint then
             if next(context.poker_hands[card.ability.extra.type]) then
                 ease_hands_played(card.ability.extra.hands)
+                return {
+                    message = 'Combo!',
+                    colour = G.C.BLUE
+                }
             end
         end
         if context.scoring_name == card.ability.extra.type and context.joker_main and not context.blueprint then

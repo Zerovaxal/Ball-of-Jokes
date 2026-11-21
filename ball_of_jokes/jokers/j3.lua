@@ -192,11 +192,6 @@ SMODS.Joker {
         end
     end,
     in_pool = function(self, args)
-        for _, playing_card in ipairs(G.playing_cards or {}) do
-            if SMODS.has_enhancement(playing_card, 'm_ballof_e1') then
-                return true
-            end
-        end
         return false
     end,
 }
