@@ -32,7 +32,7 @@ SMODS.Joker {
                     colour = G.C.CHIPS
                 }
             else
-                if card.ability.extra.current >= 4 then
+                if card.ability.extra.current >= card.ability.extra.antiscale then
                     card.ability.extra.current = card.ability.extra.current + card.ability.extra.antiscale
                     return {
                         message = localize("downgrade"),
