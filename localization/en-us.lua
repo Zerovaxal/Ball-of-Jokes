@@ -53,7 +53,7 @@ return {
                 name = 'Straight Line Test',
                 text = {
                     {
-                        '{C:blue}+#3# {}Hands.',
+                        '{C:blue}+#3#{} Hands.',
                         "If a played hand doesn't",
                         "contain a {C:attention}#2#{}:",
                         "{C:attention}+#1#{} Handsize this round,",
@@ -65,9 +65,20 @@ return {
                 name = 'Fontaine',
                 text = {
                     {
-                        'When a {C:attention}Wild{} card',
-                        'is discarded:',
+                        'When a {C:attention}Wild{} card is discarded:',
+                        '{C:green}#2#/#3#{} Chance to get',
                         '{C:red}+#1#{} discard this round.'
+                    }
+                }
+            },
+            j_ballof_j8 = {
+                name = 'No Trash Zone',
+                text = {
+                    {
+                        'When a hand is played:',
+                        'If all cards are scoring {C:chips}+#2#{} Chips,',
+                        'otherwise {C:chips}#3#{} Chips.',
+                        '{C:inactive}(Currently {}{C:chips}+#1#{}{C:inactive} Chips){}'
                     }
                 }
             }
@@ -95,7 +106,7 @@ return {
     misc = {
         dictionary = {
             ball_sacrafice = 'Exchange!',
-            inactive = 'Active!'
+            downgrade = 'Downgrade!'
         }
     }
 }

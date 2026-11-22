@@ -23,17 +23,24 @@ SMODS.Joker {
     end,
     calculate = function(self, card, context)
         if context.end_of_round and context.main_eval and G.GAME.blind.boss then
-            for _, hand in ipairs(G.handlist) do
-                local data = G.GAME.hands[hand]
-                if (data.played or 0) >= card.ability.extra.max then
-                    card.ability.extra.hands = hand
-                    card.ability.extra.max = data.played or 0
-                end
-            end
-            if type(card.ability.extra.hands) == 'string' and G.GAME.hands[card.ability.extra.hands] then
-                SMODS.smart_level_up_hand(context.blueprint_card or card, card.ability.extra.hands, false, card.ability.extra.up)
-            end
             return {
+                func = function()
+                    G.E_MANAGER:add_event(Event({
+                        func = function()
+                            for _, hand in ipairs(G.handlist) do
+                                local data = G.GAME.hands[hand]
+                                if (data.played or 0) >= card.ability.extra.max then
+                                    card.ability.extra.hands = hand
+                                    card.ability.extra.max = data.played or 0
+                                end
+                            end
+                            if type(card.ability.extra.hands) == 'string' and G.GAME.hands[card.ability.extra.hands] then
+                                SMODS.smart_level_up_hand(context.blueprint_card or card, card.ability.extra.hands, false, card.ability.extra.up)
+                            end
+                            return true
+                        end
+                    }))
+                end,
                 message = localize('k_level_up_ex'),
                 colour = G.C.BLUE
             }

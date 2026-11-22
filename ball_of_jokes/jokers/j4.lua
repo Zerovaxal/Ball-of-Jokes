@@ -19,7 +19,7 @@ SMODS.Joker {
         }
     end,
     calculate = function(self, card, context)
-        if context.before and not context.blueprint and card.ability.extra.allow then
+        if context.before and card.ability.extra.allow then
             local cards = 0
             for _, scored in ipairs (context.scoring_hand) do
                 if not scored:is_face() then
