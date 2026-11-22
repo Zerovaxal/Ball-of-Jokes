@@ -81,6 +81,17 @@ return {
                         '{C:inactive}(Currently {}{C:chips}+#1#{}{C:inactive} Chips){}'
                     }
                 }
+            },
+            j_ballof_j9 = {
+                name = 'Avalanche',
+                text = {
+                    {
+                        'Cards give {X:mult,C:white}X#1#{} Mult',
+                        'for every card',
+                        'of the same {C:attention}rank{}',
+                        'scored previously.'
+                    }
+                }
             }
         },
         Enhanced = {
