@@ -1,5 +1,5 @@
 SMODS.Joker {
-    key = 'j9',
+    key = 'j009',
     atlas = 'jokersball',
     pos = {
         x = 8,

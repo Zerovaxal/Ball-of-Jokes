@@ -1,5 +1,5 @@
 SMODS.Joker {
-    key = 'j2',
+    key = 'j002',
     atlas = 'jokersball',
     blueprint_compat = false,
     pos = {
@@ -15,7 +15,7 @@ SMODS.Joker {
     cost = 7,
     eternal_compat = false,
     loc_vars = function(self, info_queue, card)
-        info_queue[#info_queue + 1] = G.P_CENTERS.j_ballof_j3
+        info_queue[#info_queue + 1] = G.P_CENTERS.j_ballof_j003
         return {
             vars = {
                 card.ability.extra.hands
@@ -71,7 +71,7 @@ SMODS.Joker {
                     trigger = 'after',
                     delay = 0.4,
                     func = function()
-                        SMODS.add_card{ set = "Joker", key = "j_ballof_j3" }
+                        SMODS.add_card{ set = "Joker", key = "j_ballof_j003" }
                         return true
                     end
                 }))

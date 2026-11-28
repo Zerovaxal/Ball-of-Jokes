@@ -1,14 +1,14 @@
 return {
     descriptions = {
         Joker = {
-            j_ballof_j1 = {
+            j_ballof_j001 = {
                 name = 'When Stars Align',
                 text = {
                     'When a {C:attention}Boss Blind{} is defeated',
                     'upgrade most played hand.'
                 }
             },
-            j_ballof_j2 = {
+            j_ballof_j002 = {
                 name = 'Forbidden Ritual',
                 text = {
                     {
@@ -19,17 +19,17 @@ return {
                     }
                 }
             },
-            j_ballof_j3 = {
+            j_ballof_j003 = {
                 name = 'Soul Bond',
                 text = {
                     {
                         'All {C:attention}Philosopher Stones{} are {C:attention}face{} cards,',
                         "can't be debuffed, or {C:red}gotten rid off{}.",
-                        'When sold destroy all {C:attention}Philosopher Stones{} in deck.'
+                        'When sold destroy all {C:attention}Soul links{} and {C:attention}Philosopher Stones{} in deck.'
                     }
                 }
             },
-            j_ballof_j4 = {
+            j_ballof_j004 = {
                 name = 'Automation',
                 text = {
                     {
@@ -38,7 +38,7 @@ return {
                     }
                 }
             },
-            j_ballof_j5 = {
+            j_ballof_j005 = {
                 name = 'Double Triple Combo',
                 text = {
                     {
@@ -49,7 +49,7 @@ return {
                     }
                 }
             },
-            j_ballof_j6 = {
+            j_ballof_j006 = {
                 name = 'Straight Line Test',
                 text = {
                     {
@@ -61,7 +61,7 @@ return {
                     }
                 }
             },
-            j_ballof_j7 = {
+            j_ballof_j007 = {
                 name = 'Fontaine',
                 text = {
                     {
@@ -71,7 +71,7 @@ return {
                     }
                 }
             },
-            j_ballof_j8 = {
+            j_ballof_j008 = {
                 name = 'No Trash Zone',
                 text = {
                     {
@@ -82,7 +82,7 @@ return {
                     }
                 }
             },
-            j_ballof_j9 = {
+            j_ballof_j009 = {
                 name = 'Avalanche',
                 text = {
                     {
@@ -90,6 +90,18 @@ return {
                         'for every card',
                         'of the same {C:attention}rank{}',
                         'scored previously.'
+                    }
+                }
+            },
+            j_ballof_j101 = {
+                name = 'Stanczyk',
+                text = {
+                    {
+                        'Once per round:',
+                        'when a Blind is defeated reset the Blind.',
+                        'If you win this joker gains {X:mult,C:white}X#2#{} XMult',
+                        'othervise it looses {X:mult,C:white}X#2#{} XMult.',
+                        '{C:inactive}(Currently {}{X:mult,C:white}X#1#{}{C:inactive} Mult){}'
                     }
                 }
             }
@@ -117,7 +129,8 @@ return {
     misc = {
         dictionary = {
             ball_sacrafice = 'Exchange!',
-            downgrade = 'Downgrade!'
+            downgrade = 'Downgrade!',
+            ph_stanczyk = 'Saved by Stanczyk'
         }
     }
 }

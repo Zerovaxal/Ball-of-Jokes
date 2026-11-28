@@ -1,5 +1,5 @@
 SMODS.Joker {
-    key = 'j6',
+    key = 'j006',
     atlas = 'jokersball',
     blueprint_compat = false,
     pos = {
