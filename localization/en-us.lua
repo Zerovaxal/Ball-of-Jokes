@@ -25,7 +25,7 @@ return {
                     {
                         'All {C:attention}Philosopher Stones{} are {C:attention}face{} cards,',
                         "can't be debuffed, or {C:red}gotten rid off{}.",
-                        'When sold destroy all {C:attention}Soul links{} and {C:attention}Philosopher Stones{} in deck.'
+                        'When sold destroy all {C:attention}Philosopher Stones{} in deck.'
                     }
                 }
             },
