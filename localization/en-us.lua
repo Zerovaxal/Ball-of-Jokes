@@ -98,9 +98,9 @@ return {
                 text = {
                     {
                         'Once per round:',
-                        'when a Blind is defeated reset the Blind.',
-                        'If you win this joker gains {X:mult,C:white}X#2#{} XMult',
-                        'othervise it looses {X:mult,C:white}X#2#{} XMult.',
+                        'when a Blind is defeated restart the Blind.',
+                        'If you win this joker gains {X:mult,C:white}X#2#{} Mult,',
+                        'othervise it sets Mult to {X:mult,C:white}X#3#{}.',
                         '{C:inactive}(Currently {}{X:mult,C:white}X#1#{}{C:inactive} Mult){}'
                     }
                 }
