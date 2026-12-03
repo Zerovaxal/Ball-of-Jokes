@@ -93,15 +93,26 @@ return {
                     }
                 }
             },
+            j_ballof_j010 = {
+                name = 'Looping the Rooms',
+                text = {
+                    {
+                        'After a {C:attention}Small Blind{} restarts',
+                        'the {C:attention}Blind{} with {C:attention}Reduced payout{},',
+                        'and doubled {C:attention}Blind Requirement{}.'
+                    }
+                }
+            },
             j_ballof_j101 = {
                 name = 'Stanczyk',
                 text = {
                     {
-                        'Once per round:',
-                        'when a Blind is defeated restart the Blind.',
-                        'If you win this joker gains {X:mult,C:white}X#2#{} Mult,',
-                        'othervise it sets Mult to {X:mult,C:white}X#3#{}.',
-                        '{C:inactive}(Currently {}{X:mult,C:white}X#1#{}{C:inactive} Mult){}'
+                        'After a {C:attention}Boss Blind{} starts a different',
+                        '{C:attention}Boss Blind{} with {C:attention}Reduced payout{}.',
+                        'If you win it adds {X:mult,C:white}X#2#{} Mult,',
+                        'if you loose subtracts {X:mult,C:white}X#2#{} Mult',
+                        "{C:inactive}(Can't go bellow{} {X:mult,C:white}X#3#{} {C:inactive}Mult){}",
+                        "{C:inactive}(Currently{} {X:mult,C:white}X#1#{} {C:inactive}Mult){}"
                     }
                 }
             }
@@ -122,6 +133,16 @@ return {
                 name = 'Gates',
                 text = {
                     'Add {C:attention}Philosopher Stone{} to deck.'
+                }
+            }
+        },
+        Infoqueue = {
+            ballof_reduced_payout = {
+                name = "Reduced payout",
+                text = {
+                    'Only gives {C:money}${} for',
+                    'hands/discards remaining',
+                    'and acumulated {C:attention}Tags{}.'
                 }
             }
         }
