@@ -5,7 +5,7 @@ return {
                 name = 'When Stars Align',
                 text = {
                     'When a {C:attention}Boss Blind{} is defeated',
-                    'upgrade most played hand.'
+                    'upgrade most played {C:attention}Poker Hand{}'
                 }
             },
             j_ballof_j002 = {
@@ -14,8 +14,8 @@ return {
                     {
                         'When sold during blind or pack:',
                         '{C:blue}#1#{} hands, destroy all cards',
-                        'held in hand, create a {C:attention}Philosopher Stone{}.',
-                        'Create {C:attention}Soul Bond{}.'
+                        'held in hand, create a {C:attention}Philosopher Stone{}',
+                        'Create {C:attention}Soul Bond{}'
                     }
                 }
             },
@@ -24,8 +24,8 @@ return {
                 text = {
                     {
                         'All {C:attention}Philosopher Stones{} are {C:attention}face{} cards,',
-                        "can't be debuffed, or {C:red}gotten rid off{}.",
-                        'When sold destroy all {C:attention}Philosopher Stones{} in deck.'
+                        "can't be debuffed, or {C:red}gotten rid off{}",
+                        'When sold destroy all {C:attention}Philosopher Stones{} in deck'
                     }
                 }
             },
@@ -34,7 +34,7 @@ return {
                 text = {
                     {
                         'Once per round:',
-                        'Make all scored {C:attention}non-face{} cards {C:attention}Steel{}.'
+                        'Make all scored {C:attention}non-face{} cards {C:attention}Steel{}'
                     }
                 }
             },
@@ -43,9 +43,9 @@ return {
                 text = {
                     {
                         'If a played hand contains a {C:attention}#3#{}:',
-                        '{C:blue}+#1#{} Hands this round.',
+                        '{C:blue}+#1#{} Hands this round',
                         'If a played hand is a {C:attention}#3#{}:',
-                        '{C:attention}#2#{} Handsize this round.'
+                        '{C:attention}#2#{} Handsize this round'
                     }
                 }
             },
@@ -53,11 +53,11 @@ return {
                 name = 'Straight Line Test',
                 text = {
                     {
-                        '{C:blue}+#3#{} Hands.',
+                        '{C:blue}+#3#{} Hands',
                         "If a played hand doesn't",
                         "contain a {C:attention}#2#{}:",
                         "{C:attention}+#1#{} Handsize this round,",
-                        "hand doesn't score."
+                        "hand doesn't score"
                     }
                 }
             },
@@ -67,7 +67,7 @@ return {
                     {
                         'When a {C:attention}Wild{} card is discarded:',
                         '{C:green}#2#/#3#{} Chance to get',
-                        '{C:red}+#1#{} discard this round.'
+                        '{C:red}+#1#{} discard this round'
                     }
                 }
             },
@@ -77,7 +77,7 @@ return {
                     {
                         'When a hand is played:',
                         'If all cards are scoring {C:chips}+#2#{} Chips,',
-                        'otherwise {C:chips}#3#{} Chips.',
+                        'otherwise {C:chips}#3#{} Chips',
                         '{C:inactive}(Currently {}{C:chips}+#1#{}{C:inactive} Chips){}'
                     }
                 }
@@ -89,7 +89,7 @@ return {
                         'Cards give {X:mult,C:white}X#1#{} Mult',
                         'for every card',
                         'of the same {C:attention}rank{}',
-                        'scored previously.'
+                        'scored previously'
                     }
                 }
             },
@@ -99,7 +99,27 @@ return {
                     {
                         'After a {C:attention}Small Blind{} restarts',
                         'the {C:attention}Blind{} with {C:attention}Reduced payout{},',
-                        'and doubled {C:attention}Blind Requirement{}.'
+                        'and doubled {C:attention}Blind Requirement{}'
+                    }
+                }
+            },
+            j_ballof_j011 = {
+                name = 'Golden Apple',
+                text = {
+                    {
+                        'Earn {C:money}$#1#{} and decrease payout',
+                        'by {C:money}$#2#{} at end of round',
+                        'This card is destroyed at {C:money}$0{} payout'
+                    }
+                }
+            },
+            j_ballof_j012 = {
+                name = 'Enchanted Golden Apple',
+                text = {
+                    {
+                        '{X:mult,C:white}X#1#{} Mult for every',
+                        '{C:money}$#2#{} you have',
+                        '{C:inactive}(Currently{} {X:mult,C:white}X#3#{} {C:inactive}Mult){}'
                     }
                 }
             },
@@ -108,9 +128,9 @@ return {
                 text = {
                     {
                         'After a {C:attention}Boss Blind{} starts a different',
-                        '{C:attention}Boss Blind{} with {C:attention}Reduced payout{}.',
+                        '{C:attention}Boss Blind{} with {C:attention}Reduced payout{}',
                         'If you win it adds {X:mult,C:white}X#2#{} Mult,',
-                        'if you loose subtracts {X:mult,C:white}X#2#{} Mult',
+                        'if you lose subtracts {X:mult,C:white}X#2#{} Mult',
                         "{C:inactive}(Can't go bellow{} {X:mult,C:white}X#3#{} {C:inactive}Mult){}",
                         "{C:inactive}(Currently{} {X:mult,C:white}X#1#{} {C:inactive}Mult){}"
                     }
@@ -121,10 +141,10 @@ return {
             m_ballof_e1 = {
                 name = 'Philosopher Stone',
                 text = {
-                    'No rank or suit.',
+                    'No rank or suit',
                     'When scored {C:chips}+#1#{} Chips and {X:mult,C:white}X#2#{} Mult,',
-                    '{X:mult,C:white}X#3#{} Mult if held in hand.',
-                    '{C:money}+#4#${} at the end of round in hand.'
+                    '{X:mult,C:white}X#3#{} Mult if held in hand',
+                    '{C:money}+#4#${} at the end of round in hand'
                 }
             }
         },
@@ -132,7 +152,7 @@ return {
             c_ballof_s1 = {
                 name = 'Gates',
                 text = {
-                    'Add {C:attention}Philosopher Stone{} to deck.'
+                    'Add {C:attention}Philosopher Stone{} to deck'
                 }
             }
         },
@@ -142,7 +162,7 @@ return {
                 text = {
                     'Only gives {C:money}${} for',
                     'hands/discards remaining',
-                    'and acumulated {C:attention}Tags{}.'
+                    'and acumulated {C:attention}Tags{}'
                 }
             }
         }
@@ -150,6 +170,8 @@ return {
     misc = {
         dictionary = {
             ball_sacrafice = 'Exchange!',
+            he_ate_them = 'Bite!',
+            he_ate_them2 = 'Eaten!',
             downgrade = 'Downgrade!',
             ph_stanczyk = 'Saved by Stanczyk'
         }

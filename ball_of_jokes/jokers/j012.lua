@@ -1,0 +1,35 @@
+SMODS.Joker {
+    key = 'j012',
+    atlas = 'jokersball',
+    pos = {
+        x = 1,
+        y = 1
+    },
+    config = {
+        extra = {
+            dollars = 2,
+            mult = 0.1
+        }
+    },
+    rarity = 1,
+    cost = 7,
+    loc_vars = function(self, infoqueue, card)
+        return {
+            vars = {
+                card.ability.extra.mult,
+                card.ability.extra.dollars,
+                card.ability.extra.mult * math.floor(((G.GAME.dollars or 0) + (G.GAME.dollar_buffer or 0)) / card.ability.extra.dollars) + 1
+            }
+        }
+    end,
+    calculate = function(self, card, context)
+        if context.joker_main then
+            return {
+                Xmult = card.ability.extra.mult * math.floor(((G.GAME.dollars or 0) + (G.GAME.dollar_buffer or 0)) / card.ability.extra.dollars) + 1
+            }
+        end
+    end,
+    in_pool = function(self, args)
+        return G.GAME.extra_apple_eaten_ball_of_jokes
+    end
+}
