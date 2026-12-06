@@ -12,6 +12,8 @@ SMODS.Joker {
             check = false
         }
     },
+    blueprint_compat = false,
+    eternal_compat = false,
     rarity = 1,
     cost = 7,
     loc_vars = function(self, infoqueue, card)
@@ -23,7 +25,23 @@ SMODS.Joker {
         }
     end,
     calculate = function(self, card, context)
-        if card.ability.extra.check then
+        if card.edition and card.edition.polychrome and not context.blueprint and context.end_of_round then
+            card.edition = nil
+            G.E_MANAGER:add_event(Event({
+                trigger = 'after',
+                delay = 0.2,
+                func = function()
+                    card:juice_up(0.8, 0.8)
+                    card:set_ability(G.P_CENTERS.j_ballof_j012)
+                    return true
+                end
+            }))
+            return {
+                message = localize('he_ate_them3'),
+                colour = G.C.ATTENTION
+            }
+        end
+        if card.ability.extra.check and not context.blueprint then
             card.ability.extra.check = false
             if card.ability.extra.dollars > 0 then
                 return {

@@ -108,8 +108,7 @@ return {
                 text = {
                     {
                         'Earn {C:money}$#1#{} and decrease payout',
-                        'by {C:money}$#2#{} at end of round',
-                        'This card is destroyed at {C:money}$0{} payout'
+                        'by {C:money}$#2#{} at end of round'
                     }
                 }
             },
@@ -120,6 +119,16 @@ return {
                         '{X:mult,C:white}X#1#{} Mult for every',
                         '{C:money}$#2#{} you have',
                         '{C:inactive}(Currently{} {X:mult,C:white}X#3#{} {C:inactive}Mult){}'
+                    }
+                }
+            },
+            j_ballof_j013 = {
+                name = 'Toxic Stall',
+                text = {
+                    {
+                        'After hand finishes scoring:',
+                        'Add {X:attention,C:white}#1#%{} of the difference between',
+                        '{C:attention}Current Chips{} and {C:attention}Blind Requirement{} to score'
                     }
                 }
             },
@@ -172,6 +181,8 @@ return {
             ball_sacrafice = 'Exchange!',
             he_ate_them = 'Bite!',
             he_ate_them2 = 'Eaten!',
+            he_ate_them3 = 'Enchant!',
+            pain = 'Ouch!',
             downgrade = 'Downgrade!',
             ph_stanczyk = 'Saved by Stanczyk'
         }

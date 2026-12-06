@@ -17,6 +17,12 @@ SMODS.Atlas {
     px = 71,
     py = 95
 }
+SMODS.Atlas({
+    key = "modicon",
+    path = "I.png",
+    px = 34,
+    py = 34
+})
 --#endregion
 
 --#region file loading
