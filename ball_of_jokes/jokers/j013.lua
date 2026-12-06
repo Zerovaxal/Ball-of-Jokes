@@ -14,7 +14,7 @@ SMODS.Joker {
     },
     blueprint_compat = false,
     rarity = 3,
-    cost = 7,
+    cost = 6,
     loc_vars = function(self, infoqueue, card)
         return {
             vars = {

@@ -132,6 +132,15 @@ return {
                     }
                 }
             },
+            j_ballof_j014 = {
+                name = 'Sacred Ball',
+                text = {
+                    {
+                        'Double {C:rare}Rare{} joker {C:attention}odds{}',
+                        'Half {C:common}Common{} joker {C:attention}odds{}'
+                    }
+                }
+            },
             j_ballof_j101 = {
                 name = 'Stanczyk',
                 text = {

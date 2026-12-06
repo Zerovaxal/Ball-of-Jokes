@@ -27,6 +27,8 @@ SMODS.Joker {
     calculate = function(self, card, context)
         if card.edition and card.edition.polychrome and not context.blueprint and context.end_of_round then
             card.edition = nil
+            card.ability.extra_value = 0
+            card:set_cost()
             G.E_MANAGER:add_event(Event({
                 trigger = 'after',
                 delay = 0.2,
