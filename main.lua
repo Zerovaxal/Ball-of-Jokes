@@ -17,12 +17,18 @@ SMODS.Atlas {
     px = 71,
     py = 95
 }
-SMODS.Atlas({
+SMODS.Atlas {
+    key = 'sealsball',
+    path = 'SPRITESHEET_C.png',
+    px = 71,
+    py = 95
+}
+SMODS.Atlas{
     key = "modicon",
     path = "I.png",
     px = 34,
     py = 34
-})
+}
 --#endregion
 
 --#region file loading
@@ -41,5 +47,9 @@ end
 local spectrals_ball = SMODS.NFS.getDirectoryItems(SMODS.current_mod.path .. "ball_of_jokes/spectrals")
 for _, file in ipairs(spectrals_ball) do
     assert(SMODS.load_file("ball_of_jokes/spectrals/" .. file))()
+end
+local seals_ball = SMODS.NFS.getDirectoryItems(SMODS.current_mod.path .. "ball_of_jokes/seals")
+for _, file in ipairs(seals_ball) do
+    assert(SMODS.load_file("ball_of_jokes/seals/" .. file))()
 end
 --#endregion

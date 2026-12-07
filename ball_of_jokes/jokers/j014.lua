@@ -5,6 +5,13 @@ SMODS.Joker {
         x = 3,
         y = 1
     },
+    loc_vars = function(self, info_queue, card)
+        info_queue[#info_queue + 1] = { set = 'Infoqueue', key = 'ballof_joker_rates' }
+        return {
+            vars = {
+            }
+        }
+    end,
     blueprint_compat = false,
     rarity = 2,
     cost = 12,

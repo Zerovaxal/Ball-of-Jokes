@@ -33,6 +33,7 @@ SMODS.Joker {
                     func = function()
                         G.GAME.chips = (G.GAME.chips + math.floor((G.GAME.blind.chips - G.GAME.chips) * card.ability.extra.percentage / 100))
                         card.ability.extra.score[1] = G.GAME.chips + math.floor((G.GAME.blind.chips - G.GAME.chips) * card.ability.extra.percentage / 100)
+                        save_run()
                         return true
                     end
                 }))

@@ -136,8 +136,8 @@ return {
                 name = 'Sacred Ball',
                 text = {
                     {
-                        'Double {C:rare}Rare{} joker {C:attention}odds{}',
-                        'Half {C:common}Common{} joker {C:attention}odds{}'
+                        'Double {C:rare}Rare{} joker {C:attention}Rates{}',
+                        'Half {C:common}Common{} joker {C:attention}Rates{}'
                     }
                 }
             },
@@ -167,20 +167,42 @@ return {
             }
         },
         Spectral = {
-            c_ballof_s1 = {
-                name = 'Gates',
+            c_ballof_s2 = {
+                name = 'Corona',
                 text = {
-                    'Add {C:attention}Philosopher Stone{} to deck'
+                    'Add a {C:uncommon}Virus Seal{}',
+                    'to {C:attention}1{} selected',
+                    'card in your hand'
                 }
             }
         },
+        Other = {
+            ballof_c1_seal = {
+                name = 'Virus Seal',
+                text = {
+                    'If played hand is',
+                    '{C:attention}first hand{} of round:',
+                    'Convert {C:attention}scoring{} card to the left',
+                    'into this card without seal'
+                },
+            },
+        },
         Infoqueue = {
             ballof_reduced_payout = {
-                name = "Reduced payout",
+                name = 'Reduced payout',
                 text = {
                     'Only gives {C:money}${} for',
                     'hands/discards remaining',
                     'and acumulated {C:attention}Tags{}'
+                }
+            },
+            ballof_joker_rates = {
+                name = 'Joker rates',
+                text = {
+                    'Base joker rates are:',
+                    '70 {C:common}Common{}, 25 {C:uncommon}Uncommon{}, 5 {C:rare}Rare{}',
+                    "Doubling joker {C:attention}Rates{} doesn't",
+                    'double the odds'
                 }
             }
         }
@@ -194,6 +216,9 @@ return {
             pain = 'Ouch!',
             downgrade = 'Downgrade!',
             ph_stanczyk = 'Saved by Stanczyk'
+        },
+        labels = {
+            ballof_c1_seal = 'Virus Seal'
         }
     }
 }
