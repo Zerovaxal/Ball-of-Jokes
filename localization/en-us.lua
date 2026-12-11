@@ -136,8 +136,18 @@ return {
                 name = 'Sacred Ball',
                 text = {
                     {
-                        'Double {C:rare}Rare{} joker {C:attention}Rates{}',
-                        'Half {C:common}Common{} joker {C:attention}Rates{}'
+                        'Double {C:rare}Rare{} joker {C:green,E:1}rates{}',
+                        'Half {C:common}Common{} joker {C:green,E:1}rates{}',
+                        '{s:0.7,C:inactive}(Current odds: #1#% {}{}{s:0.7,C:common}Common{}{s:0.7,C:inactive}, #2#% {s:0.7,C:uncommon}Uncommon{}{s:0.7,C:inactive}, #3#%{}{s:0.7,C:rare} Rare{}{s:0.7,C:inactive}){}'
+                    }
+                }
+            },
+            j_ballof_j015 = {
+                name = 'Placebo',
+                text = {
+                    {
+                        '{C:chips}+#1#{} Chips... Maybe...',
+                        '{s:0.7}From {}{s:0.7,C:chips}+#2#{}{s:0.7} to {}{s:0.7,C:chips}+#3#{}{s:0.7} Chips{}'
                     }
                 }
             },
@@ -201,7 +211,7 @@ return {
                 text = {
                     'Base joker rates are:',
                     '70 {C:common}Common{}, 25 {C:uncommon}Uncommon{}, 5 {C:rare}Rare{}',
-                    "Doubling joker {C:attention}Rates{} doesn't",
+                    "Doubling joker {C:green,E:1}rates{} doesn't",
                     'double the odds'
                 }
             }

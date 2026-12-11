@@ -9,6 +9,9 @@ SMODS.Joker {
         info_queue[#info_queue + 1] = { set = 'Infoqueue', key = 'ballof_joker_rates' }
         return {
             vars = {
+                math.floor((G.GAME.common_mod * 0.7 / (G.GAME.common_mod * 0.7 + G.GAME.uncommon_mod * 0.25 + G.GAME.rare_mod * 0.05)) * 1000) / 10,
+                math.floor((G.GAME.uncommon_mod * 0.25 / (G.GAME.common_mod * 0.7 + G.GAME.uncommon_mod * 0.25 + G.GAME.rare_mod * 0.05)) * 1000) / 10,
+                (1000 - math.floor(((G.GAME.common_mod * 0.7 / (G.GAME.common_mod * 0.7 + G.GAME.uncommon_mod * 0.25 + G.GAME.rare_mod * 0.05)) * 1000) + math.floor((G.GAME.uncommon_mod * 0.25 / (G.GAME.common_mod * 0.7 + G.GAME.uncommon_mod * 0.25 + G.GAME.rare_mod * 0.05)) * 1000))) / 10
             }
         }
     end,

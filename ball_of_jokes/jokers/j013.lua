@@ -8,8 +8,7 @@ SMODS.Joker {
     config = {
         extra = {
             percentage = 25,
-            allow = false,
-            score = {0}
+            allow = false
         }
     },
     blueprint_compat = false,
@@ -23,7 +22,8 @@ SMODS.Joker {
         }
     end,
     calculate = function(self, card, context)
-        if G.GAME.chips > card.ability.extra.score[1] and G.GAME.chips < G.GAME.blind.chips and card.ability.extra.allow and not context.blueprint then
+        if G.GAME.chips > G.GAME.extra_actual_chips_ball_of_jokes and G.GAME.chips < G.GAME.blind.chips and card.ability.extra.allow and not context.blueprint then
+            G.GAME.extra_actual_chips_ball_of_jokes = G.GAME.chips
             card.ability.extra.allow = false
             return {
                 message = localize('pain'),
@@ -31,20 +31,21 @@ SMODS.Joker {
                 delay = 0.2,
                 G.E_MANAGER:add_event(Event({
                     func = function()
-                        G.GAME.chips = (G.GAME.chips + math.floor((G.GAME.blind.chips - G.GAME.chips) * card.ability.extra.percentage / 100))
-                        card.ability.extra.score[1] = G.GAME.chips + math.floor((G.GAME.blind.chips - G.GAME.chips) * card.ability.extra.percentage / 100)
+                        ease_chips(G.GAME.chips + math.floor((G.GAME.blind.chips - G.GAME.chips) * card.ability.extra.percentage / 100))
                         save_run()
                         return true
                     end
                 }))
             }
-            
         end
         if context.joker_main and not context.blueprint then
             card.ability.extra.allow = true
         end
+        if context.before and not context.blueprint then
+            G.GAME.extra_actual_chips_ball_of_jokes = G.GAME.chips
+        end
         if context.end_of_round and not context.blueprint then
-            card.ability.extra.score[1] = 0
+            G.GAME.extra_actual_chips_ball_of_jokes = 0
         end
     end,
 }

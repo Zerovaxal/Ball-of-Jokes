@@ -252,7 +252,7 @@ G.FUNCS.cash_out = function(e)
 end
 local round_eval = G.FUNCS.evaluate_round
 G.FUNCS.evaluate_round = function()
-    if next(find_joker('j_ballof_j101')) and G.GAME.extra_r_ball_of_jokes and G.GAME.extra_r_blind_ball_of_jokes.boss ~= nil then
+    if G.GAME.extra_r_ball_of_jokes and G.GAME.extra_r_blind_ball_of_jokes.boss ~= nil then
         local pitch = 0.95
         local dollars = 0
         if G.GAME.chips - G.GAME.blind.chips >= 0 then
