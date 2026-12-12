@@ -7,7 +7,7 @@ SMODS.Joker {
     },
     config = {
         extra = {
-            mult = 12,
+            mult = 15,
             current = {},
             last = {}
         }
