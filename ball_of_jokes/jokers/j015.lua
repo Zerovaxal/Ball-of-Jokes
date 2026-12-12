@@ -10,7 +10,9 @@ SMODS.Joker {
             chips = 100,
             min_chips = 30,
             max_chips = 90,
+            min_good_chips = 50,
             balance_queue = {0},
+            chip = 0,
             _do = false
         }
     },
@@ -19,13 +21,16 @@ SMODS.Joker {
             vars = {
                 card.ability.extra.chips,
                 card.ability.extra.min_chips,
-                card.ability.extra.max_chips
+                card.ability.extra.max_chips,
+                card.ability.extra.chip
             }
         }
     end,
-    blueprint_compat = false,
     rarity = 1,
     cost = 5,
+    add_to_deck = function(self, card, from_debuff)
+        card.ability.extra.chip = pseudorandom('j_ballof_j015', card.ability.extra.min_chips, card.ability.extra.max_chips)
+    end,
     remove_from_deck = function(self, card, from_debuff)
         local count = 0
         for i = 1, #G.jokers.cards do
@@ -40,9 +45,13 @@ SMODS.Joker {
     calculate = function(self, card, context)
         if context.joker_main then
             card.ability.extra._do = true
-            local chip = pseudorandom('j_ballof_j015', card.ability.extra.min_chips, card.ability.extra.max_chips)
-            G.GAME.extra_joker_balance_ball_of_jokes[#G.GAME.extra_joker_balance_ball_of_jokes + 1] = card.ability.extra.chips - chip
+            G.GAME.extra_joker_balance_ball_of_jokes[#G.GAME.extra_joker_balance_ball_of_jokes + 1] = card.ability.extra.chips - card.ability.extra.chip
             card.ability.extra.balance_queue[1] = #G.GAME.extra_joker_balance_ball_of_jokes
+            if card.ability.extra.chip >= card.ability.extra.min_good_chips then
+                card.ability.extra.chip = pseudorandom('j_ballof_j015', card.ability.extra.min_chips, card.ability.extra.max_chips)
+            else
+                card.ability.extra.chip = pseudorandom('j_ballof_j015', card.ability.extra.min_good_chips, card.ability.extra.max_chips)
+            end
             return {
                 chips = card.ability.extra.chips
             }
@@ -83,7 +92,9 @@ function Game:update_hand_played(dt)
             trigger = 'immediate',
             func = function()
         if G.GAME.chips - G.GAME.blind.chips - G.GAME.extra_joker_chips_ball_of_jokes >= 0 or G.GAME.current_round.hands_left < 1 then
-            ease_chips(G.GAME.chips - G.GAME.extra_joker_chips_ball_of_jokes)
+            if G.GAME.extra_joker_chips_ball_of_jokes ~= 0 then
+                ease_chips(G.GAME.chips - G.GAME.extra_joker_chips_ball_of_jokes)
+            end
             G.GAME.extra_joker_chips_ball_of_jokes = 0
             G.GAME.extra_joker_balance_ball_of_jokes = {}
             G.STATE = G.STATES.NEW_ROUND

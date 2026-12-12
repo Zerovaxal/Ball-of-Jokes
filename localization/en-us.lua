@@ -147,7 +147,19 @@ return {
                 text = {
                     {
                         '{C:chips}+#1#{} Chips... Maybe...',
-                        '{s:0.7}From {}{s:0.7,C:chips}+#2#{}{s:0.7} to {}{s:0.7,C:chips}+#3#{}{s:0.7} Chips{}'
+                        '{s:0.7}From {}{s:0.7,C:chips}+#2#{}{s:0.7} to {}{s:0.7,C:chips}+#3#{}{s:0.7} Chips{}',
+                        '{C:inactive,s:0.7}(Next {}{C:chips,s:0.7}+#4#{}{C:inactive,s:0.7} Chips){}'
+                    }
+                }
+            },
+            j_ballof_j016 = {
+                name = 'Diversity',
+                text = {
+                    {
+                        '{C:mult}+#1#{} Mult for every handtype',
+                        'played last round. Hands that are',
+                        "handtype played last round don't score",
+                        '{C:inactive}(Currently{} {C:mult}+#2#{} {C:inactive}Mult){}'
                     }
                 }
             },
