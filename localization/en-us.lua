@@ -156,9 +156,9 @@ return {
                 name = 'Diversity',
                 text = {
                     {
-                        'Gains {X:mult,C:white}X#1#{} Mult for every handtype',
-                        'played last round. Hands that are',
-                        "handtype played last round don't score",
+                        'Handtypes played last round',
+                        'are debuffed. {X:mult,C:white}X#1#{} Mult',
+                        'for every debuffed handtype',
                         '{C:inactive}(Currently{} {X:mult,C:white}X#2#{} {C:inactive}Mult){}'
                     }
                 }
@@ -170,6 +170,16 @@ return {
                         'When a {C:planet}Planet{} card is used',
                         'create a {C:taroth}Taroth{} card',
                         '{C:inactive}(Must have room){}'
+                    }
+                }
+            },
+            j_ballof_j018 = {
+                name = 'Violet Joker',
+                text = {
+                    {
+                        '{C:mult}-#1#{} Mult per hand played',
+                        '{C:mult}+#1#{} Mult per discard',
+                        '{C:inactive}(Currently{} {C:mult}+#2#{} {C:inactive}Mult){}'
                     }
                 }
             },
