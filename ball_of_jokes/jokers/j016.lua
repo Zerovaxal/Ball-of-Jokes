@@ -7,7 +7,7 @@ SMODS.Joker {
     },
     config = {
         extra = {
-            mult = 15,
+            mult = 0.75,
             current = {},
             last = {}
         }
@@ -16,7 +16,7 @@ SMODS.Joker {
         return {
             vars = {
                 card.ability.extra.mult,
-                card.ability.extra.mult * #card.ability.extra.last
+                1 + card.ability.extra.mult * #card.ability.extra.last
             }
         }
     end,
@@ -26,7 +26,7 @@ SMODS.Joker {
         if context.joker_main then
             if card.ability.extra.mult * #card.ability.extra.last > 0 then
                 return {
-                    mult = card.ability.extra.mult * #card.ability.extra.last
+                    Xmult = 1 + card.ability.extra.mult * #card.ability.extra.last
                 }
             end
         end

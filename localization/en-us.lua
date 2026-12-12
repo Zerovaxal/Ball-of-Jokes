@@ -156,10 +156,10 @@ return {
                 name = 'Diversity',
                 text = {
                     {
-                        '{C:mult}+#1#{} Mult for every handtype',
+                        'Gains {X:mult,C:white}X#1#{} Mult for every handtype',
                         'played last round. Hands that are',
                         "handtype played last round don't score",
-                        '{C:inactive}(Currently{} {C:mult}+#2#{} {C:inactive}Mult){}'
+                        '{C:inactive}(Currently{} {X:mult,C:white}X#2#{} {C:inactive}Mult){}'
                     }
                 }
             },
