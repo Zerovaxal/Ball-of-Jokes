@@ -163,6 +163,16 @@ return {
                     }
                 }
             },
+            j_ballof_j017 = {
+                name = 'Astrologer Joker',
+                text = {
+                    {
+                        'When a {C:planet}Planet{} card is used',
+                        'create a {C:taroth}Taroth{} card',
+                        '{C:inactive}(Must have room){}'
+                    }
+                }
+            },
             j_ballof_j101 = {
                 name = 'Stanczyk',
                 text = {
