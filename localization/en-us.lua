@@ -164,11 +164,11 @@ return {
                 }
             },
             j_ballof_j017 = {
-                name = 'Astrologer Joker',
+                name = 'Astrologer',
                 text = {
                     {
                         'When a {C:planet}Planet{} card is used',
-                        'create a {C:taroth}Taroth{} card',
+                        'create a {C:tarot}Tarot{} card',
                         '{C:inactive}(Must have room){}'
                     }
                 }
@@ -178,6 +178,7 @@ return {
                 text = {
                     {
                         '{C:mult}-#1#{} Mult per hand played',
+                        'after first one',
                         '{C:mult}+#1#{} Mult per discard',
                         '{C:inactive}(Currently{} {C:mult}+#2#{} {C:inactive}Mult){}'
                     }
@@ -193,6 +194,16 @@ return {
                         'if you lose subtracts {X:mult,C:white}X#2#{} Mult',
                         "{C:inactive}(Can't go bellow{} {X:mult,C:white}X#3#{} {C:inactive}Mult){}",
                         "{C:inactive}(Currently{} {X:mult,C:white}X#1#{} {C:inactive}Mult){}"
+                    }
+                }
+            },
+            j_ballof_j102 = {
+                name = 'Sommers',
+                text = {
+                    {
+                        '{C:chips}+#2#{} Chips when Chips are added',
+                        '{C:mult}+#1#{} Mult when Mult is added',
+                        '{X:mult,C:white}X#3#{} Mult when Mult is multiplied'
                     }
                 }
             }
