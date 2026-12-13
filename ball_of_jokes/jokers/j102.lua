@@ -11,9 +11,9 @@ SMODS.Joker {
     },
     config = {
         extra = {
-            mult = 5,
-            chips = 20,
-            X_mult = 1.2
+            mult = 8,
+            chips = 25,
+            X_mult = 1.5
         }
     },
     rarity = 4,
