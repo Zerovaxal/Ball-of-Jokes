@@ -1,5 +1,25 @@
 return {
     descriptions = {
+        Back = {
+            b_ballof_d1 = {
+                name = 'All-Star deck',
+                text = {
+                    'All booster packs',
+                    'are {C:attention}Buffoon{} packs.',
+                    '{C:attention}+#1#{} Booster pack slot'
+                }
+            },
+            b_ballof_d2 = {
+                name = 'Deflation deck',
+                text = {
+                    'Start run with',
+                    '{C:money}#2#{}, {C:money}#3#{}',
+                    'and {C:money}#4#{}',
+                    'Set money to {C:money}#1#{}',
+                    'at the start of every ante'
+                }
+            },
+        },
         Joker = {
             j_ballof_j001 = {
                 name = 'When Stars Align',
@@ -203,7 +223,8 @@ return {
                     {
                         '{C:chips}+#2#{} Chips when Chips are added',
                         '{C:mult}+#1#{} Mult when Mult is added',
-                        '{X:mult,C:white}X#3#{} Mult when Mult is multiplied'
+                        '{X:mult,C:white}X#3#{} Mult when Mult is multiplied',
+                        '{C:inactive}(Excluding Sommers){}'
                     }
                 }
             }
@@ -220,11 +241,20 @@ return {
             }
         },
         Spectral = {
+            c_ballof_s1 = {
+                name = 'Gates',
+                text = {
+                    'Remove enhancement from all',
+                    'cards in full deck',
+                    'Enhances {C:attention}#1#{} selected card',
+                    'to {C:attention}Philosopher Stone{}'
+                }
+            },
             c_ballof_s2 = {
                 name = 'Corona',
                 text = {
-                    'Add a {C:uncommon}Virus Seal{}',
-                    'to {C:attention}1{} selected',
+                    'Add a {C:green}Virus Seal{}',
+                    'to {C:attention}#1#{} selected',
                     'card in your hand'
                 }
             }
@@ -268,7 +298,7 @@ return {
             he_ate_them3 = 'Enchant!',
             pain = 'Ouch!',
             downgrade = 'Downgrade!',
-            ph_stanczyk = 'Saved by Stanczyk'
+            ph_stanczyk = 'Saved by Stanczyk.'
         },
         labels = {
             ballof_c1_seal = 'Virus Seal'

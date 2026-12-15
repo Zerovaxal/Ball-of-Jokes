@@ -14,6 +14,7 @@ SMODS.Consumable {
         info_queue[#info_queue + 1] = { set = 'Other', key = 'ballof_c1_seal' }
         return {
             vars = {
+                card.ability.max_highlighted
             }
         }
     end,

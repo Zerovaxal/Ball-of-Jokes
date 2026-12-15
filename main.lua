@@ -23,6 +23,12 @@ SMODS.Atlas {
     px = 71,
     py = 95
 }
+SMODS.Atlas {
+    key = 'decksball',
+    path = 'SPRITESHEET_D.png',
+    px = 71,
+    py = 95
+}
 SMODS.Atlas{
     key = "modicon",
     path = "I.png",
@@ -51,5 +57,9 @@ end
 local seals_ball = SMODS.NFS.getDirectoryItems(SMODS.current_mod.path .. "ball_of_jokes/seals")
 for _, file in ipairs(seals_ball) do
     assert(SMODS.load_file("ball_of_jokes/seals/" .. file))()
+end
+local decks_ball = SMODS.NFS.getDirectoryItems(SMODS.current_mod.path .. "ball_of_jokes/decks")
+for _, file in ipairs(decks_ball) do
+    assert(SMODS.load_file("ball_of_jokes/decks/" .. file))()
 end
 --#endregion
