@@ -204,6 +204,16 @@ return {
                     }
                 }
             },
+            j_ballof_j019 = {
+                name = 'Match Fixing',
+                text = {
+                    {
+                        '{C:money}+#1#${} if played hand',
+                        'scored less than the highest',
+                        'scoring hand of round'
+                    }
+                }
+            },
             j_ballof_j101 = {
                 name = 'Stanczyk',
                 text = {

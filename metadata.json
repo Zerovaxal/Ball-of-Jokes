@@ -1,10 +1,10 @@
 {
     "id": "ball_of_jokes",
     "name": "Ball of Jokes",
-    "badge_colour": "FFC800",
+    "badge_colour": "FDA200",
     "author": ["Zerovaxal"],
     "description": "What if Merged jokers were actually balanced... That is what this mod tries to answer along with other new aditions.",
     "prefix": "ballof",
     "main_file": "main.lua",
-    "version": "0.0.18"
+    "version": "0.0.19"
 }
