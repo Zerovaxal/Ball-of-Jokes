@@ -16,7 +16,7 @@ SMODS.Joker {
         }
     end,
     blueprint_compat = false,
-    rarity = 2,
+    rarity = 3,
     cost = 12,
     add_to_deck = function(self, card, from_debuff)
         G.GAME.rare_mod = (G.GAME.rare_mod or 1) * 2
@@ -25,5 +25,8 @@ SMODS.Joker {
     remove_from_deck = function(self, card, from_debuff)
         G.GAME.rare_mod = (G.GAME.rare_mod or 1) * 0.5
         G.GAME.common_mod = (G.GAME.common_mod or 1) * 2
+    end,
+    no_collection = function(self)
+        return not SMODS.Mods['ball_of_jokes'].config.enabled_basic
     end
 }

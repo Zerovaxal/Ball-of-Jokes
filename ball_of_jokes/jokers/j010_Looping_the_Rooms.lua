@@ -1,81 +1,36 @@
 SMODS.Joker {
-    key = 'j101',
+    key = 'j010',
     atlas = 'jokersball',
     pos = {
-        x = 0,
-        y = 3
-    },
-    soul_pos = {
-        x = 0,
-        y = 4
+        x = 9,
+        y = 0
     },
     config = {
         extra = {
-            multiplier = 1,
-            scaling = 1,
-            flat = 1
         }
     },
-    rarity = 4,
-    cost = 20,
+    blueprint_compat = false,
+    rarity = 2,
+    cost = 5,
     loc_vars = function(self, info_queue, card)
         info_queue[#info_queue + 1] = { set = 'Infoqueue', key = 'ballof_reduced_payout' }
         return {
             vars = {
-                card.ability.extra.multiplier,
-                card.ability.extra.scaling,
-                card.ability.extra.flat
             }
         }
     end,
     add_to_deck = function(self, card, from_debuff)
         if G.STATE == G.STATES.ROUND_EVAL then
-            G.GAME.extra_r_ball_of_jokes = true
+            G.GAME.extra_r2_ball_of_jokes = true
         end
     end,
-    calculate = function(self, card, context)
-        if context.end_of_round and context.main_eval and not context.blueprint and G.GAME.extra_r_ball_of_jokes and not context.game_over and G.GAME.extra_r_blind_ball_of_jokes.boss ~= nil then
-            card.ability.extra.multiplier = card.ability.extra.multiplier + card.ability.extra.scaling
-            return {
-                message = localize { type = 'variable', key = 'a_xmult', vars = { card.ability.extra.multiplier } },
-                colour = G.C.RED
-            }
-        end
-        if context.joker_main then
-            return {
-                xmult = card.ability.extra.multiplier
-            }
-        end
-        if context.end_of_round and context.game_over and context.main_eval then
-            if G.GAME.extra_r_ball_of_jokes and G.GAME.extra_r_blind_ball_of_jokes.boss ~= nil then
-                G.E_MANAGER:add_event(Event({
-                    func = function()
-                        G.hand_text_area.blind_chips:juice_up()
-                        G.hand_text_area.game_chips:juice_up()
-                        play_sound('tarot1')
-                        return true
-                    end
-                }))
-                if card.ability.extra.multiplier - card.ability.extra.scaling >= card.ability.extra.flat then
-                    card.ability.extra.multiplier = card.ability.extra.multiplier
-                    return {
-                        message = localize { type = 'variable', key = 'a_xmult', vars = { card.ability.extra.multiplier } },
-                        colour = G.C.RED
-                    }
-                elseif card.ability.extra.multiplier > card.ability.extra.flat then
-                    card.ability.extra.multiplier = card.ability.extra.flat
-                    return {
-                        message = localize { type = 'variable', key = 'a_xmult', vars = { card.ability.extra.multiplier } },
-                        colour = G.C.RED
-                    }
-                end
-            end
-        end
-    end,
+    no_collection = function(self)
+        return not SMODS.Mods['ball_of_jokes'].config.enabled_basic
+    end
 }
 local can_sell_card_ref = Card.can_sell_card
 function Card:can_sell_card(context)
-    if self.ability and self.ability.name == 'j_ballof_j101' and G.STATE == G.STATES.ROUND_EVAL and not G.GAME.extra_r_ball_of_jokes and G.GAME.extra_r_blind_ball_of_jokes.boss ~= nil then
+    if self.ability and self.ability.name == 'j_ballof_j010' and G.STATE == G.STATES.ROUND_EVAL and not G.GAME.extra_r2_ball_of_jokes and G.GAME.extra_r_blind_ball_of_jokes == G.P_BLINDS['bl_small'] then
         return false
     end
     return can_sell_card_ref(self, context)
@@ -83,7 +38,7 @@ end
 local blindle_fin = end_round
 function end_round()
     G.GAME.extra_r_blind_ball_of_jokes = G.P_BLINDS[G.GAME.blind.config.blind.key]
-    if next(find_joker('j_ballof_j101')) and not G.GAME.extra_r_ball_of_jokes and G.GAME.extra_r_blind_ball_of_jokes.boss ~= nil then
+    if next(find_joker('j_ballof_j010')) and not G.GAME.extra_r2_ball_of_jokes and G.GAME.extra_r_blind_ball_of_jokes == G.P_BLINDS['bl_small'] then
         G.E_MANAGER:add_event(Event({
             trigger = 'after',
             delay = 0.2,
@@ -107,6 +62,10 @@ function end_round()
                     G.jokers.cards[i]:calculate_rental()
                     G.jokers.cards[i]:calculate_perishable()
                 end
+                if G.GAME.round_resets.ante == G.GAME.win_ante and G.GAME.blind:get_type() == 'Boss' then
+                    game_won = true
+                    G.GAME.won = true
+                end
                 if game_over then
                     G.STATE = G.STATES.GAME_OVER
                     if not G.GAME.won and not G.GAME.seeded and not G.GAME.challenge then 
@@ -120,7 +79,17 @@ function end_round()
                     if G.GAME.blind and G.GAME.blind.config.blind then
                         discover_card(G.GAME.blind.config.blind)
                     end
-                    if G.GAME.current_round.hands_played == 1 then
+                    if G.GAME.blind:get_type() == 'Boss' then
+                        local _handname, _played, _order = 'High Card', -1, 100
+                        for k, v in pairs(G.GAME.hands) do
+                            if v.played > _played or (v.played == _played and _order > v.order) then 
+                                _played = v.played
+                                _handname = k
+                            end
+                        end
+                        G.GAME.current_round.most_played_poker_hand = _handname
+                    end
+                    if G.GAME.current_round.hands_played == 1 then 
                         inc_career_stat('c_single_hand_round_streak', 1)
                     else
                         if not G.GAME.seeded and not G.GAME.challenge  then
@@ -128,6 +97,7 @@ function end_round()
                             G:save_settings()
                         end
                     end
+                    set_joker_usage()
                     if game_won and not G.GAME.win_notified then
                         G.GAME.win_notified = true
                         G.E_MANAGER:add_event(Event({
@@ -218,9 +188,9 @@ function end_round()
 end
 local cash_out_ref = G.FUNCS.cash_out
 G.FUNCS.cash_out = function(e)
-    if next(find_joker('j_ballof_j101')) and not G.GAME.extra_r_ball_of_jokes and G.GAME.extra_r_blind_ball_of_jokes.boss ~= nil then
+    if next(find_joker('j_ballof_j010')) and not G.GAME.extra_r2_ball_of_jokes and G.GAME.extra_r_blind_ball_of_jokes == G.P_BLINDS['bl_small'] then
         ease_dollars(G.GAME.current_round.dollars)
-        G.GAME.extra_r_ball_of_jokes = true
+        G.GAME.extra_r2_ball_of_jokes = true
         G.deck:shuffle('cashout'..G.GAME.round_resets.ante)
         G.deck:hard_set_T()
         G.E_MANAGER:add_event(Event({
@@ -231,8 +201,8 @@ G.FUNCS.cash_out = function(e)
                     G.round_eval:remove()
                     G.round_eval = nil
                 end
-                G.GAME.extra_r_blind_ball_of_jokes = G.P_BLINDS[get_new_boss()]
                 G.GAME.blind:set_blind(G.GAME.extra_r_blind_ball_of_jokes)
+                G.GAME.blind.chips = G.GAME.blind.chips * 2
                 G.GAME.chips = 0
                 G.GAME.blind.defeated = false
                 G.STATE = G.STATES.DRAW_TO_HAND
@@ -252,7 +222,7 @@ G.FUNCS.cash_out = function(e)
 end
 local round_eval = G.FUNCS.evaluate_round
 G.FUNCS.evaluate_round = function()
-    if G.GAME.extra_r_ball_of_jokes and G.GAME.extra_r_blind_ball_of_jokes.boss ~= nil then
+    if G.GAME.extra_r2_ball_of_jokes and G.GAME.extra_r_blind_ball_of_jokes == G.P_BLINDS['bl_small'] then
         local pitch = 0.95
         local dollars = 0
         if G.GAME.chips - G.GAME.blind.chips >= 0 then
@@ -304,6 +274,6 @@ G.FUNCS.evaluate_round = function()
 end
 local blind_selection = G.FUNCS.select_blind
 G.FUNCS.select_blind = function(e)
-    G.GAME.extra_r_ball_of_jokes = false
+    G.GAME.extra_r2_ball_of_jokes = false
     blind_selection(e)
 end

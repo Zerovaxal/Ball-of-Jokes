@@ -101,4 +101,7 @@ SMODS.Joker {
             end
         end
     end,
+    no_collection = function(self)
+        return not SMODS.Mods['ball_of_jokes'].config.enabled_basic
+    end
 }

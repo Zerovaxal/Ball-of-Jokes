@@ -48,4 +48,7 @@ SMODS.Joker {
             G.GAME.extra_actual_chips_ball_of_jokes = 0
         end
     end,
+    no_collection = function(self)
+        return not SMODS.Mods['ball_of_jokes'].config.enabled_basic
+    end
 }

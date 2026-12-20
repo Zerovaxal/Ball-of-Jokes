@@ -70,5 +70,8 @@ SMODS.Joker {
         card.ability.extra.dollars = card.ability.extra.dollars - card.ability.extra.antiscale
         card.ability.extra.check = true
         return dollars
+    end,
+    no_collection = function(self)
+        return not SMODS.Mods['ball_of_jokes'].config.enabled_basic
     end
 }

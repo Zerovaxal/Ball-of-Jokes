@@ -81,6 +81,9 @@ SMODS.Joker {
                 G.GAME.extra_joker_balance_ball_of_jokes[card.ability.extra.balance_queue[1]] = math.floor(G.GAME.extra_joker_balance_ball_of_jokes[card.ability.extra.balance_queue[1]] * G.GAME.extra_joker_balance_ball_of_jokes[card.ability.extra.balance_queue[1]] / 4)
             end
         end
+    end,
+    no_collection = function(self)
+        return not SMODS.Mods['ball_of_jokes'].config.enabled_basic
     end
 }
 function Game:update_hand_played(dt)

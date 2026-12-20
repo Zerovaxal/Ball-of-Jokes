@@ -63,3 +63,20 @@ for _, file in ipairs(decks_ball) do
     assert(SMODS.load_file("ball_of_jokes/decks/" .. file))()
 end
 --#endregion
+
+--#region config
+local mod_config = SMODS.current_mod.config
+SMODS.current_mod.config_tab = function()
+    return {
+        n = G.UIT.ROOT,
+        config = { r = 0.1, align = "cm", padding = 0.16, colour = G.C.BLACK },
+        nodes = {
+            create_toggle({
+                label = 'Basic jokers',
+                ref_table = mod_config,
+                ref_value = "enabled_basic",
+            })
+        },
+    }
+end
+--#endregion

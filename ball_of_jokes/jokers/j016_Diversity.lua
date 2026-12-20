@@ -20,7 +20,7 @@ SMODS.Joker {
             }
         }
     end,
-    rarity = 3,
+    rarity = 2,
     cost = 7,
     calculate = function(self, card, context)
         if context.joker_main then
@@ -53,5 +53,8 @@ SMODS.Joker {
             card.ability.extra.last = card.ability.extra.current
             card.ability.extra.current = {}
         end
+    end,
+    no_collection = function(self)
+        return not SMODS.Mods['ball_of_jokes'].config.enabled_basic
     end
 }

@@ -31,5 +31,8 @@ SMODS.Joker {
     end,
     in_pool = function(self, args)
         return G.GAME.extra_apple_eaten_ball_of_jokes
+    end,
+    no_collection = function(self)
+        return not SMODS.Mods['ball_of_jokes'].config.enabled_basic
     end
 }

@@ -6,7 +6,9 @@ return {
                 text = {
                     'All booster packs',
                     'are {C:attention}Buffoon{} packs.',
-                    '{C:attention}+#1#{} Booster pack slot'
+                    '{C:attention}+#1#{} Booster pack slot',
+                    '{C:dark_edition}Negative{} cards',
+                    'appear {C:attention}#2#X{} more often'
                 }
             },
             b_ballof_d2 = {
@@ -208,9 +210,51 @@ return {
                 name = 'Match Fixing',
                 text = {
                     {
-                        '{C:money}+#1#${} if played hand',
+                        'Gain {C:money}#1#${} if played hand',
                         'scored less than the highest',
                         'scoring hand of round'
+                    }
+                }
+            },
+            j_ballof_j020 = {
+                name = 'Crown Jewel',
+                text = {
+                    {
+                        '{X:money,C:white}X#1#${} if played hand',
+                        'is a {C:diamonds}Diamond{} {C:attention}Flush{}'
+                    }
+                }
+            },
+            j_ballof_j021 = {
+                name = 'Lonely Joker',
+                text = {
+                    {
+                        'Cards with {C:hearts}Heart{} suit held in hand',
+                        'give {X:mult,C:white}X#1#{} Mult for every',
+                        '{C:attention}non-heart{} card scored',
+                        '{C:inactive,s:0.7}(Starts at {}{X:mult,C:white,s:0.7}X1{}{C:inactive,s:0.7} Mult){}'
+                    }
+                }
+            },
+            j_ballof_j022 = {
+                name = 'Pit',
+                text = {
+                    {
+                        'Played cards with {C:spades}Spade{} suit',
+                        'give {C:chips}+#2#{} Chips for every card',
+                        'with {C:spades}Spade{} suit discarded this round',
+                        '{C:inactive}(Currently {}{C:chips}+#1#{}{C:inactive} Chips){}'
+                    }
+                }
+            },
+            j_ballof_j023 = {
+                name = 'Prehistoric Joker',
+                text = {
+                    {
+                        '{C:mult}+#1#{} Mult and {X:mult,C:white}X#2#{} the output',
+                        'if played hand contains {C:attention}#3#{} or more',
+                        'cards with {C:clubs}Club{} suit',
+                        '{C:inactive,s:0.7}(Resets at the end of round){}'
                     }
                 }
             },
@@ -222,7 +266,7 @@ return {
                         '{C:attention}Boss Blind{} with {C:attention}Reduced payout{}',
                         'If you win it adds {X:mult,C:white}X#2#{} Mult,',
                         'if you lose subtracts {X:mult,C:white}X#2#{} Mult',
-                        "{C:inactive}(Can't go bellow{} {X:mult,C:white}X#3#{} {C:inactive}Mult){}",
+                        "{C:inactive,s:0.7}(Can't go bellow {}{X:mult,C:white,s:0.7}X#3#{} {C:inactive,s:0.7}Mult){}",
                         "{C:inactive}(Currently{} {X:mult,C:white}X#1#{} {C:inactive}Mult){}"
                     }
                 }
@@ -234,7 +278,7 @@ return {
                         '{C:chips}+#2#{} Chips when Chips are added',
                         '{C:mult}+#1#{} Mult when Mult is added',
                         '{X:mult,C:white}X#3#{} Mult when Mult is multiplied',
-                        '{C:inactive}(Excluding Sommers){}'
+                        '{C:inactive,s:0.7}(Excluding Sommers){}'
                     }
                 }
             }

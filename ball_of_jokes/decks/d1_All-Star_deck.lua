@@ -6,18 +6,29 @@ SMODS.Back {
         y = 0
     },
     config = {
-        number = 1
+        number = 1,
+        X = 4
     },
     loc_vars = function(self, info_queue, back)
         return {
             vars = {
-                self.config.number
+                self.config.number,
+                self.config.X
             }
         }
     end,
     apply = function(self, back)
         SMODS.change_booster_limit(self.config.number)
-    end,
+        local old_neg_weight = G.P_CENTERS.e_negative.get_weight
+        local X = self.config.X
+        G.P_CENTERS.e_negative.get_weight = function(self)
+            if G.GAME.selected_back.effect.center.key and G.GAME.selected_back.effect.center.key == 'b_ballof_d1' then
+                return (old_neg_weight and old_neg_weight(self) or self.weight) * X
+            else
+                return (old_neg_weight and old_neg_weight(self) or self.weight)
+            end
+        end
+    end
 }
 local start_run_ref = Game.start_run
 function Game:start_run(args)

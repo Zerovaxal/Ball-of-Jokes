@@ -233,4 +233,7 @@ SMODS.Joker {
     in_pool = function(self, args)
         return false
     end,
+    no_collection = function(self)
+        return not SMODS.Mods['ball_of_jokes'].config.enabled_basic
+    end
 }

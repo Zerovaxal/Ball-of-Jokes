@@ -31,7 +31,7 @@ function SMODS.calculate_individual_effect(effect, scored_card, key, amount, fro
             editioned = from_edition
         })
     end
-    if Xmult_keys[key] and amount ~= 0 then
+    if Xmult_keys[key] and amount ~= 1 then
         SMODS.calculate_context({
             calc_Xmult_triggered = true,
             source_card = scored_card,

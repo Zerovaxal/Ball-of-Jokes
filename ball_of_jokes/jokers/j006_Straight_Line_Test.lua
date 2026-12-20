@@ -57,5 +57,8 @@ SMODS.Joker {
             G.hand:change_size(card.ability.extra.antihandsize)
             card.ability.extra.antihandsize = 0
         end
+    end,
+    no_collection = function(self)
+        return not SMODS.Mods['ball_of_jokes'].config.enabled_basic
     end
 }
