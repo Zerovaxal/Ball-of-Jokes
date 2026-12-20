@@ -29,6 +29,18 @@ SMODS.Atlas {
     px = 71,
     py = 95
 }
+SMODS.Atlas {
+    key = 'stakesball',
+    path = 'SPRITESHEET_T.png',
+    px = 29,
+    py = 29
+}
+SMODS.Atlas {
+    key = 'stickersball',
+    path = 'SPRITESHEET_ST.png',
+    px = 71,
+    py = 95
+}
 SMODS.Atlas{
     key = "modicon",
     path = "I.png",
@@ -61,6 +73,10 @@ end
 local decks_ball = SMODS.NFS.getDirectoryItems(SMODS.current_mod.path .. "ball_of_jokes/decks")
 for _, file in ipairs(decks_ball) do
     assert(SMODS.load_file("ball_of_jokes/decks/" .. file))()
+end
+local stakes_ball = SMODS.NFS.getDirectoryItems(SMODS.current_mod.path .. "ball_of_jokes/stakes")
+for _, file in ipairs(stakes_ball) do
+    assert(SMODS.load_file("ball_of_jokes/stakes/" .. file))()
 end
 --#endregion
 

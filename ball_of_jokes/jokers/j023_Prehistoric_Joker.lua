@@ -7,9 +7,9 @@ SMODS.Joker {
     },
     config = {
         extra = {
-            mult = 8,
+            mult = 10,
             increase = 2,
-            base = 8,
+            base = 10,
             number = 3
         }
     },

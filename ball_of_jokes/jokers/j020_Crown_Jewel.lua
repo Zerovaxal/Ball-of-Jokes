@@ -7,13 +7,15 @@ SMODS.Joker {
     },
     config = {
         extra = {
-            dollar_mult = 1.2
+            dollar_mult = 1.5,
+            lim = 30
         }
     },
     loc_vars = function(self, info_queue, card)
         return {
             vars = {
-                card.ability.extra.dollar_mult
+                card.ability.extra.dollar_mult,
+                card.ability.extra.lim
             }
         }
     end,
@@ -29,11 +31,19 @@ SMODS.Joker {
                 end
                 local dollar = math.floor(G.GAME.dollars * (card.ability.extra.dollar_mult - 1))
                 if dollar > 0 then
-                    ease_dollars(dollar)
-                    return {
-                        message = 'X' .. tostring(card.ability.extra.dollar_mult) .. '$',
-                        colour = G.C.ATTENTION
-                    }
+                    if dollar <= card.ability.extra.lim then
+                        ease_dollars(dollar)
+                        return {
+                            message = 'X' .. tostring(card.ability.extra.dollar_mult) .. '$',
+                            colour = G.C.ATTENTION
+                        }
+                    else
+                        ease_dollars(card.ability.extra.lim)
+                        return {
+                            message = 'X' .. tostring(card.ability.extra.dollar_mult) .. '$',
+                            colour = G.C.ATTENTION
+                        }
+                    end
                 end
             end
         end

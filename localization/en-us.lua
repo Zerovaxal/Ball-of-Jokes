@@ -220,8 +220,9 @@ return {
                 name = 'Crown Jewel',
                 text = {
                     {
-                        '{X:money,C:white}X#1#${} if played hand',
-                        'is a {C:diamonds}Diamond{} {C:attention}Flush{}'
+                        '{X:money,C:white}X$#1#{} if played hand',
+                        'is a {C:diamonds}Diamond{} {C:attention}Flush{}',
+                        '{C:inactive}(Max of {}{C:money}$#2#{}{C:inactive}){}'
                     }
                 }
             },
@@ -230,9 +231,9 @@ return {
                 text = {
                     {
                         'Cards with {C:hearts}Heart{} suit held in hand',
-                        'give {X:mult,C:white}X#1#{} Mult for every',
-                        '{C:attention}non-heart{} card scored',
-                        '{C:inactive,s:0.7}(Starts at {}{X:mult,C:white,s:0.7}X1{}{C:inactive,s:0.7} Mult){}'
+                        'give {X:mult,C:white}X1{} Mult and gain',
+                        '{X:mult,C:white}X#1#{} Mult for every',
+                        '{C:attention}non-heart{} card scored'
                     }
                 }
             },
@@ -241,8 +242,8 @@ return {
                 text = {
                     {
                         'Played cards with {C:spades}Spade{} suit',
-                        'give {C:chips}+#2#{} Chips for every card',
-                        'with {C:spades}Spade{} suit discarded this round',
+                        'give {C:chips}+#2#{} Chips for every time a card',
+                        'with {C:spades}Spade{} suit is discarded this {C:attention}Ante{}',
                         '{C:inactive}(Currently {}{C:chips}+#1#{}{C:inactive} Chips){}'
                     }
                 }
@@ -258,6 +259,16 @@ return {
                     }
                 }
             },
+            j_ballof_j024 = {
+                name = 'Prizoner Joker',
+                text = {
+                    {
+                        'If this is your',
+                        'leftmost joker {C:mult}+#1#{} Mult',
+                        'Othervise gain {C:money}$#2#{}'
+                    }
+                }
+            },
             j_ballof_j101 = {
                 name = 'Stanczyk',
                 text = {
@@ -266,7 +277,6 @@ return {
                         '{C:attention}Boss Blind{} with {C:attention}Reduced payout{}',
                         'If you win it adds {X:mult,C:white}X#2#{} Mult,',
                         'if you lose subtracts {X:mult,C:white}X#2#{} Mult',
-                        "{C:inactive,s:0.7}(Can't go bellow {}{X:mult,C:white,s:0.7}X#3#{} {C:inactive,s:0.7}Mult){}",
                         "{C:inactive}(Currently{} {X:mult,C:white}X#1#{} {C:inactive}Mult){}"
                     }
                 }
@@ -313,6 +323,16 @@ return {
                 }
             }
         },
+        Stake = {
+            stake_ballof_t1 = {
+                name = "Diamond Stake",
+                text = {
+                    'Required score scales',
+                    'faster for each {C:attention}Ante',
+                    '{s:0.8}Applies all previous Stakes'
+                },
+            }
+        },
         Other = {
             ballof_c1_seal = {
                 name = 'Virus Seal',
@@ -321,6 +341,14 @@ return {
                     '{C:attention}first hand{} of round:',
                     'Convert {C:attention}scoring{} card to the left',
                     'into this card without seal'
+                },
+            },
+            ballof_t1_sticker = {
+                name = "Diamond Sticker",
+                text = {
+                    "Used this Joker",
+                    "to win on {C:blue}Diamond{}",
+                    "{C:attention}Stake{} difficulty",
                 },
             },
         },
