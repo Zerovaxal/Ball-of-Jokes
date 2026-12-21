@@ -8,7 +8,8 @@ SMODS.Joker {
     config = {
         extra = {
             mult = 15,
-            dollar = 1
+            dollar = 1,
+            pinned = false
         }
     },
     loc_vars = function(self, info_queue, card)
@@ -19,11 +20,17 @@ SMODS.Joker {
             }
         }
     end,
-    rarity = 2,
-    cost = 8,
+    rarity = 1,
+    cost = 6,
     calculate = function(self, card, context)
         if context.joker_main then
-            if G.jokers.cards[1] == card then
+            if G.jokers.cards[1] == card and not context.blueprint then
+                card:add_sticker('pinned', true)
+                card.ability.extra.pinned = true
+                return {
+                    mult = card.ability.extra.mult
+                }
+            elseif G.jokers.cards[1] == card then
                 return {
                     mult = card.ability.extra.mult
                 }
@@ -34,6 +41,14 @@ SMODS.Joker {
                     colour = G.C.MONEY
                 }
             end
+        end
+        if context.end_of_round and context.game_over == false and context.main_eval and not context.blueprint and card.ability.extra.pinned then
+            card:remove_sticker('pinned')
+            card.ability.extra.pinned = false
+            return {
+                message = localize('jailbreak'),
+                colour = G.C.GREEN
+            }
         end
     end,
     no_collection = function(self)

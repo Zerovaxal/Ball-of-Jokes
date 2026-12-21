@@ -210,7 +210,7 @@ return {
                 name = 'Match Fixing',
                 text = {
                     {
-                        'Gain {C:money}#1#${} if played hand',
+                        'Earn {C:money}#1#${} if played hand',
                         'scored less than the highest',
                         'scoring hand of round'
                     }
@@ -260,12 +260,24 @@ return {
                 }
             },
             j_ballof_j024 = {
-                name = 'Prizoner Joker',
+                name = 'Prisoner Joker',
                 text = {
                     {
                         'If this is your',
-                        'leftmost joker {C:mult}+#1#{} Mult',
-                        'Othervise gain {C:money}$#2#{}'
+                        'leftmost joker {C:mult}+#1#{} Mult,',
+                        'this joker is {C:attention}pinned{} for the round',
+                        'Otherwise earn {C:money}$#2#{}'
+                    }
+                }
+            },
+            j_ballof_j025 = {
+                name = 'Locusts',
+                text = {
+                    {
+                        'Before scoring:',
+                        'Gains {X:mult,C:white}X#2#{} Mult for every',
+                        'scoring card, subtract {X:mult,C:white}X#3#{} Mult',
+                        '{C:inactive}(Currently{} {X:mult,C:white}X#1#{} {C:inactive}Mult){}'
                     }
                 }
             },
@@ -380,7 +392,8 @@ return {
             he_ate_them3 = 'Enchant!',
             pain = 'Ouch!',
             downgrade = 'Downgrade!',
-            ph_stanczyk = 'Saved by Stanczyk.'
+            ph_stanczyk = 'Saved by Stanczyk.',
+            jailbreak = 'FREE!'
         },
         labels = {
             ballof_c1_seal = 'Virus Seal'
