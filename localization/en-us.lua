@@ -275,9 +275,21 @@ return {
                 text = {
                     {
                         'Before scoring:',
-                        'Gains {X:mult,C:white}X#2#{} Mult for every',
-                        'scoring card, subtract {X:mult,C:white}X#3#{} Mult',
+                        'This joker gains {X:mult,C:white}X#2#{} Mult for every',
+                        'scoring card and subtracts {X:mult,C:white}X#3#{} Mult',
                         '{C:inactive}(Currently{} {X:mult,C:white}X#1#{} {C:inactive}Mult){}'
+                    }
+                }
+            },
+            j_ballof_j026 = {
+                name = 'YinYang',
+                text = {
+                    {
+                        'Played {C:attention}Mult{} cards give {C:chips}+#1#{} Chips',
+                        'for every {C:attention}Bonus{} card in deck',
+                        'Played {C:attention}Bonus{} cards give {C:mult}+#3#{} Mult',
+                        'for every {C:attention}Mult{} card in deck',
+                        '{C:inactive}(Currently {}{C:chips}+#2#{}{C:inactive} Chips and {}{C:mult}+#4#{}{C:mult} Mult){}'
                     }
                 }
             },
