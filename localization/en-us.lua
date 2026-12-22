@@ -75,11 +75,10 @@ return {
                 name = 'Straight Line Test',
                 text = {
                     {
-                        '{C:blue}+#3#{} Hands',
-                        "If a played hand doesn't",
-                        "contain a {C:attention}#2#{}:",
-                        "{C:attention}+#1#{} Handsize this round,",
-                        "hand doesn't score"
+                        'If a played hand does not',
+                        'contain a {C:attention}#2#{}:',
+                        '{C:attention}+#1#{} Handsize this round,',
+                        'hand does not score'
                     }
                 }
             },
@@ -138,8 +137,9 @@ return {
                 name = 'Enchanted Golden Apple',
                 text = {
                     {
-                        '{X:mult,C:white}X#1#{} Mult for every',
-                        '{C:money}$#2#{} you have',
+                        '{X:mult,C:white}X#1#{} Mult for every {C:money}$#2#{} you have',
+                        'If money goes bellow {C:money}$0{}',
+                        'destroy self',
                         '{C:inactive}(Currently{} {X:mult,C:white}X#3#{} {C:inactive}Mult){}'
                     }
                 }
@@ -293,6 +293,17 @@ return {
                     }
                 }
             },
+            j_ballof_j027 = {
+                name = 'Optimist',
+                text = {
+                    {
+                        'Create a {C:tarot}Tarot{} card',
+                        'if played hand scored more than',
+                        '{C:attention}#1#%{} of blind requirement',
+                        '{C:inactive}(Must have room)'
+                    }
+                }
+            },
             j_ballof_j101 = {
                 name = 'Stanczyk',
                 text = {
@@ -301,7 +312,7 @@ return {
                         '{C:attention}Boss Blind{} with {C:attention}Reduced payout{}',
                         'If you win it adds {X:mult,C:white}X#2#{} Mult,',
                         'if you lose subtracts {X:mult,C:white}X#2#{} Mult',
-                        "{C:inactive}(Currently{} {X:mult,C:white}X#1#{} {C:inactive}Mult){}"
+                        '{C:inactive}(Currently{} {X:mult,C:white}X#1#{} {C:inactive}Mult){}'
                     }
                 }
             },

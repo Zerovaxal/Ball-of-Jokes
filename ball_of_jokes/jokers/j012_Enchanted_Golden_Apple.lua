@@ -8,9 +8,11 @@ SMODS.Joker {
     config = {
         extra = {
             dollars = 2,
-            mult = 0.1
+            mult = 0.1,
+            destroy = false
         }
     },
+    eternal_compat = false,
     rarity = 1,
     cost = 7,
     loc_vars = function(self, infoqueue, card)
@@ -23,6 +25,19 @@ SMODS.Joker {
         }
     end,
     calculate = function(self, card, context)
+        if G.GAME.dollars < 0 and not card.ability.extra.destroy then
+            card.ability.extra.destroy = true
+            G.E_MANAGER:add_event(Event({
+                func = function()
+                    SMODS.destroy_cards(card, nil, nil, true)
+                    return true
+                end
+            }))
+            return {
+                message = localize('he_ate_them2'),
+                colour = G.C.ATTENTION,
+            }
+        end
         if context.joker_main then
             return {
                 Xmult = card.ability.extra.mult * math.floor(((G.GAME.dollars or 0) + (G.GAME.dollar_buffer or 0)) / card.ability.extra.dollars) + 1
