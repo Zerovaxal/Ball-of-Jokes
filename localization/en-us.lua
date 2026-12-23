@@ -326,6 +326,17 @@ return {
                         '{C:inactive,s:0.7}(Excluding Sommers){}'
                     }
                 }
+            },
+            j_ballof_j103 = {
+                name = 'Motley',
+                text = {
+                    {
+                        'All {C:attention}Editioned{} cards give {X:mult,C:white}X#1#{} Mult',
+                        'Create {C:attention}Foil{}, {C:attention}Holographic{} or',
+                        '{C:attention}Polychrome{} tag',
+                        'at the end of round'
+                    }
+                }
             }
         },
         Enhanced = {
@@ -403,6 +414,14 @@ return {
                     '70 {C:common}Common{}, 25 {C:uncommon}Uncommon{}, 5 {C:rare}Rare{}',
                     "Doubling joker {C:green,E:1}rates{} doesn't",
                     'double the odds'
+                }
+            },
+            ballof_pinned = {
+                name = 'Pinned',
+                text = {
+                    'This joker stays',
+                    'pinned to the',
+                    'leftmost position'
                 }
             }
         }
