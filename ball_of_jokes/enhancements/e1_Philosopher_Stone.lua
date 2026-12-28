@@ -33,6 +33,9 @@ SMODS.Enhancement {
     in_pool = function(self)
         return false
     end,
+    no_collection = function(self)
+        return not SMODS.Mods['ball_of_jokes'].config.enabled_basic
+    end,
     calculate = function(self, card, context)
         if context.main_scoring and context.cardarea == G.play then
             return {

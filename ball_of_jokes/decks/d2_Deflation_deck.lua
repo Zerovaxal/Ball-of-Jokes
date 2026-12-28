@@ -30,7 +30,12 @@ SMODS.Back {
         end
         if G.GAME.round_resets.ante > self.config.ante_number[1] then
             self.config.ante_number[1] = G.GAME.round_resets.ante
-            ease_dollars(-G.GAME.dollars + self.config.number)
+            if G.GAME.dollars ~= 0 then
+                ease_dollars(-G.GAME.dollars + self.config.number)
+            end
         end
     end,
+    no_collection = function(self)
+        return not SMODS.Mods['ball_of_jokes'].config.enabled_basic
+    end
 }

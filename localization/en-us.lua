@@ -4,11 +4,10 @@ return {
             b_ballof_d1 = {
                 name = 'All-Star deck',
                 text = {
-                    'All booster packs',
-                    'are {C:attention}Buffoon{} packs.',
-                    '{C:attention}+#1#{} Booster pack slot',
-                    '{C:dark_edition}Negative{} cards',
-                    'appear {C:attention}#2#X{} more often'
+                    'Create a free',
+                    'small {C:attention}Buffoon{} pack',
+                    'when shop is entered',
+                    '{C:attention}#1#{} Booster pack slot'
                 }
             },
             b_ballof_d2 = {
@@ -17,7 +16,7 @@ return {
                     'Start run with',
                     '{C:money}#2#{}, {C:money}#3#{}',
                     'and {C:money}#4#{}',
-                    'Set money to {C:money}#1#{}',
+                    'Set money to {C:money}$#1#{}',
                     'at the start of every ante'
                 }
             },
@@ -46,7 +45,7 @@ return {
                 text = {
                     {
                         'All {C:attention}Philosopher Stones{} are {C:attention}face{} cards,',
-                        "can't be debuffed, or {C:red}gotten rid off{}",
+                        'can not be debuffed, or {C:red}gotten rid off{}',
                         'When sold destroy all {C:attention}Philosopher Stones{} in deck'
                     }
                 }
@@ -252,9 +251,9 @@ return {
                 name = 'Prehistoric Joker',
                 text = {
                     {
-                        '{C:mult}+#1#{} Mult and {X:mult,C:white}X#2#{} the output',
-                        'if played hand contains {C:attention}#3#{} or more',
-                        'cards with {C:clubs}Club{} suit',
+                        '{C:mult}+#1#{} Mult',
+                        'If played hand contains {C:attention}#3#{} or more',
+                        'cards with {C:clubs}Club{} suit {X:mult,C:white}X#2#{} the output',
                         '{C:inactive,s:0.7}(Resets at the end of round){}'
                     }
                 }
@@ -310,8 +309,8 @@ return {
                     {
                         'After a {C:attention}Boss Blind{} starts a different',
                         '{C:attention}Boss Blind{} with {C:attention}Reduced payout{}',
-                        'If you win it adds {X:mult,C:white}X#2#{} Mult,',
-                        'if you lose subtracts {X:mult,C:white}X#2#{} Mult',
+                        'If you win gain {X:mult,C:white}X#2#{} Mult',
+                        'If you lose subtract {X:mult,C:white}X#2#{} Mult',
                         '{C:inactive}(Currently{} {X:mult,C:white}X#1#{} {C:inactive}Mult){}'
                     }
                 }
@@ -332,8 +331,8 @@ return {
                 text = {
                     {
                         'All {C:attention}Editioned{} cards give {X:mult,C:white}X#1#{} Mult',
-                        'Create {C:attention}Foil{}, {C:attention}Holographic{} or',
-                        '{C:attention}Polychrome{} tag',
+                        'Give {C:attention}Foil{}, {C:attention}Holographic{} or {C:attention}Polychrome{} edition',
+                        'to the joker to the right',
                         'at the end of round'
                     }
                 }
@@ -386,7 +385,7 @@ return {
                     'If played hand is',
                     '{C:attention}first hand{} of round:',
                     'Convert {C:attention}scoring{} card to the left',
-                    'into this card without seal'
+                    'into this card without {C:attention}seal{}'
                 },
             },
             ballof_t1_sticker = {

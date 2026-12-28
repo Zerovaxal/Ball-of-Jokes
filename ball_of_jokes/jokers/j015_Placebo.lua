@@ -8,9 +8,8 @@ SMODS.Joker {
     config = {
         extra = {
             chips = 100,
-            min_chips = 30,
+            min_chips = 40,
             max_chips = 90,
-            min_good_chips = 50,
             balance_queue = {0},
             chip = 0,
             _do = false
@@ -47,11 +46,7 @@ SMODS.Joker {
             card.ability.extra._do = true
             G.GAME.extra_joker_balance_ball_of_jokes[#G.GAME.extra_joker_balance_ball_of_jokes + 1] = card.ability.extra.chips - card.ability.extra.chip
             card.ability.extra.balance_queue[1] = #G.GAME.extra_joker_balance_ball_of_jokes
-            if card.ability.extra.chip >= card.ability.extra.min_good_chips then
-                card.ability.extra.chip = pseudorandom('j_ballof_j015', card.ability.extra.min_chips, card.ability.extra.max_chips)
-            else
-                card.ability.extra.chip = pseudorandom('j_ballof_j015', card.ability.extra.min_good_chips, card.ability.extra.max_chips)
-            end
+            card.ability.extra.chip = pseudorandom('j_ballof_j015', card.ability.extra.min_chips, card.ability.extra.max_chips)
             return {
                 chips = card.ability.extra.chips
             }
@@ -80,6 +75,11 @@ SMODS.Joker {
                 G.GAME.extra_joker_chips_ball_of_jokes = G.GAME.extra_joker_chips_ball_of_jokes + SMODS.get_scoring_parameter('mult') * SMODS.get_scoring_parameter('mult') - math.floor((SMODS.get_scoring_parameter('mult') + SMODS.get_scoring_parameter('chips') - G.GAME.extra_joker_balance_ball_of_jokes[card.ability.extra.balance_queue[1]]) / 2) * math.floor((SMODS.get_scoring_parameter('mult') + SMODS.get_scoring_parameter('chips') - G.GAME.extra_joker_balance_ball_of_jokes[card.ability.extra.balance_queue[1]]) / 2) - G.GAME.extra_joker_balance_ball_of_jokes[card.ability.extra.balance_queue[1]]
                 G.GAME.extra_joker_balance_ball_of_jokes[card.ability.extra.balance_queue[1]] = math.floor(G.GAME.extra_joker_balance_ball_of_jokes[card.ability.extra.balance_queue[1]] * G.GAME.extra_joker_balance_ball_of_jokes[card.ability.extra.balance_queue[1]] / 4)
             end
+        end
+    end,
+    in_pool = function(self, args)
+        if not SMODS.Mods['ball_of_jokes'].config.enabled_basic then
+            return false
         end
     end,
     no_collection = function(self)

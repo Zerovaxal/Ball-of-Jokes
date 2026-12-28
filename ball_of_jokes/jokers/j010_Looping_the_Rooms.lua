@@ -24,6 +24,11 @@ SMODS.Joker {
             G.GAME.extra_r2_ball_of_jokes = true
         end
     end,
+    in_pool = function(self, args)
+        if not SMODS.Mods['ball_of_jokes'].config.enabled_basic then
+            return false
+        end
+    end,
     no_collection = function(self)
         return not SMODS.Mods['ball_of_jokes'].config.enabled_basic
     end
@@ -201,7 +206,19 @@ G.FUNCS.cash_out = function(e)
                     G.round_eval:remove()
                     G.round_eval = nil
                 end
+                if G.GAME.current_round.hands_left ~= G.GAME.round_resets.hands then
+                    ease_hands_played(G.GAME.round_resets.hands - G.GAME.current_round.hands_left)
+                    G.GAME.current_round.hands_played = 0
+                end
+                if G.GAME.current_round.discards_left ~= G.GAME.round_resets.discards then
+                    ease_discard(G.GAME.round_resets.discards - G.GAME.current_round.discards_left)
+                    G.GAME.current_round.discards_used = 0
+                end
                 G.GAME.blind:set_blind(G.GAME.extra_r_blind_ball_of_jokes)
+                SMODS.calculate_context({
+                    setting_blind = true,
+                    blind = G.GAME.blind
+                })
                 G.GAME.blind.chips = G.GAME.blind.chips * 2
                 G.GAME.chips = 0
                 G.GAME.blind.defeated = false

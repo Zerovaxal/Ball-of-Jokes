@@ -144,5 +144,11 @@ SMODS.Consumable {
                 return G.hand and #G.hand.highlighted == card.ability.max_highlighted and #G.hand.highlighted > 0
             end
         end
+    end,
+    in_pool = function(self)
+        return SMODS.Mods['ball_of_jokes'].config.enabled_basic
+    end,
+    no_collection = function(self)
+        return not SMODS.Mods['ball_of_jokes'].config.enabled_basic
     end
 }

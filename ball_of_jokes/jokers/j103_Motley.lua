@@ -11,15 +11,15 @@ SMODS.Joker {
     },
     config = {
         extra = {
-            mult = 1.2
+            mult = 1.5
         }
     },
     rarity = 4,
     cost = 20,
     loc_vars = function(self, info_queue, card)
-        info_queue[#info_queue + 1] = {key = 'tag_foil', set = 'Tag'}
-        info_queue[#info_queue + 1] = {key = 'tag_holo', set = 'Tag'}
-        info_queue[#info_queue + 1] = {key = 'tag_polychrome', set = 'Tag'}
+        info_queue[#info_queue + 1] = { key = 'e_foil', set = 'Edition', config = { extra = 50 } }
+        info_queue[#info_queue + 1] = { key = 'e_holo', set = 'Edition', config = { extra = 10 } }
+        info_queue[#info_queue + 1] = { key = 'e_polychrome', set = 'Edition', config = { extra = 1.5 } }
         return {
             vars = {
                 card.ability.extra.mult
@@ -27,35 +27,26 @@ SMODS.Joker {
         }
     end,
     calculate = function(self, card, context)
-        if context.end_of_round and context.game_over == false and context.main_eval then
+        if context.end_of_round and context.game_over == false and context.main_eval and not context.blueprint then
+            local pos = 0
             local seed = pseudorandom('j_ballof_j103', 1, 6)
+            for i = 1, #G.jokers.cards do
+                if G.jokers.cards[i] == card then
+                    pos = i
+                end
+            end
             if seed <= 3 then
-                G.E_MANAGER:add_event(Event({
-                    func = function()
-                        add_tag({ key = 'tag_foil' })
-                        play_sound('generic1', 0.9 + math.random() * 0.1, 0.8)
-                        play_sound('holo1', 1.2 + math.random() * 0.1, 0.4)
-                        return true
-                    end
-                }))
+                if pos < #G.jokers.cards then
+                    G.jokers.cards[pos + 1]:set_edition("e_foil", true)
+                end
             elseif seed ~= 6 then
-                G.E_MANAGER:add_event(Event({
-                    func = function()
-                        add_tag({ key = 'tag_holo' })
-                        play_sound('generic1', 0.9 + math.random() * 0.1, 0.8)
-                        play_sound('holo1', 1.2 + math.random() * 0.1, 0.4)
-                        return true
-                    end
-                }))
+                if pos < #G.jokers.cards then
+                    G.jokers.cards[pos + 1]:set_edition("e_holo", true)
+                end
             else
-                G.E_MANAGER:add_event(Event({
-                    func = function()
-                        add_tag({ key = 'tag_polychrome' })
-                        play_sound('generic1', 0.9 + math.random() * 0.1, 0.8)
-                        play_sound('holo1', 1.2 + math.random() * 0.1, 0.4)
-                        return true
-                    end
-                }))
+                if pos < #G.jokers.cards then
+                    G.jokers.cards[pos + 1]:set_edition("e_polychrome", true)
+                end
             end
         end
         if context.other_consumeable and context.other_consumeable.edition ~= nil then

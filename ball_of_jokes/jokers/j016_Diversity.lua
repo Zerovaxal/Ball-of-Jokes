@@ -54,6 +54,11 @@ SMODS.Joker {
             card.ability.extra.current = {}
         end
     end,
+    in_pool = function(self, args)
+        if not SMODS.Mods['ball_of_jokes'].config.enabled_basic then
+            return false
+        end
+    end,
     no_collection = function(self)
         return not SMODS.Mods['ball_of_jokes'].config.enabled_basic
     end

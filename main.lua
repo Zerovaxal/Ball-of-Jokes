@@ -47,6 +47,13 @@ SMODS.Atlas{
     px = 34,
     py = 34
 }
+SMODS.Atlas {
+    key = "balatro",
+    path = "balatro.png",
+    px = 401,
+    py = 216,
+    prefix_config = { key = false }
+}
 --#endregion
 
 --#region file loading
@@ -88,9 +95,9 @@ SMODS.current_mod.config_tab = function()
         config = { r = 0.1, align = "cm", padding = 0.16, colour = G.C.BLACK },
         nodes = {
             create_toggle({
-                label = 'Basic jokers',
+                label = 'Basic aditions',
                 ref_table = mod_config,
-                ref_value = "enabled_basic",
+                ref_value = 'enabled_basic',
             })
         },
     }

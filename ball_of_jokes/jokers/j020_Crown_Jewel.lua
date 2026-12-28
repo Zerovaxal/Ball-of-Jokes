@@ -29,7 +29,7 @@ SMODS.Joker {
                         return nil
                     end
                 end
-                local dollar = math.floor(G.GAME.dollars * (card.ability.extra.dollar_mult - 1))
+                local dollar = math.floor((G.GAME.dollars + G.GAME.dollar_buffer) * (card.ability.extra.dollar_mult - 1))
                 if dollar > 0 then
                     if dollar <= card.ability.extra.lim then
                         ease_dollars(dollar)
@@ -46,6 +46,11 @@ SMODS.Joker {
                     end
                 end
             end
+        end
+    end,
+    in_pool = function(self, args)
+        if not SMODS.Mods['ball_of_jokes'].config.enabled_basic then
+            return false
         end
     end,
     no_collection = function(self)

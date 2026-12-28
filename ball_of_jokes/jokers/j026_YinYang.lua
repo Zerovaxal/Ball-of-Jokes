@@ -46,9 +46,11 @@ SMODS.Joker {
                         if SMODS.has_enhancement(playing_card, 'm_bonus') then bonus_tally = bonus_tally + 1 end
                     end
                 end
-                return {
-                    chips = card.ability.extra.bonus * bonus_tally
-                }
+                if card.ability.extra.bonus * bonus_tally ~= 0 then
+                    return {
+                        chips = card.ability.extra.bonus * bonus_tally
+                    }
+                end
             end
             if SMODS.has_enhancement(context.other_card, 'm_bonus') then
                 local mult_tally = 0
@@ -57,11 +59,24 @@ SMODS.Joker {
                         if SMODS.has_enhancement(playing_card, 'm_mult') then mult_tally = mult_tally + 1 end
                     end
                 end
-                return {
-                    mult = card.ability.extra.mult * mult_tally
-                }
+                if card.ability.extra.mult * mult_tally then
+                    return {
+                        mult = card.ability.extra.mult * mult_tally
+                    }
+                end
             end
         end
+    end,
+    in_pool = function(self, args)
+        if not SMODS.Mods['ball_of_jokes'].config.enabled_basic then
+            return false
+        end
+        for _, playing_card in ipairs(G.playing_cards or {}) do
+            if SMODS.has_enhancement(playing_card, 'm_bonus') or SMODS.has_enhancement(playing_card, 'm_mult') then
+                return true
+            end
+        end
+        return false
     end,
     no_collection = function(self)
         return not SMODS.Mods['ball_of_jokes'].config.enabled_basic
