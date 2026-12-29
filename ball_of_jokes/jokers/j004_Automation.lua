@@ -8,7 +8,7 @@ SMODS.Joker {
     config = {
         extra = {
             allow = true,
-            text = 'Active!'
+            text = localize('machine2')
         }
     },
     rarity = 2,
@@ -22,6 +22,9 @@ SMODS.Joker {
         if context.before and card.ability.extra.allow then
             local cards = 0
             for _, scored in ipairs (context.scoring_hand) do
+                if cards >= 3 then
+                    break
+                end
                 if not scored:is_face() then
                     cards = cards + 1
                     scored:set_ability('m_steel', nil, true)
@@ -35,16 +38,16 @@ SMODS.Joker {
             end
             if cards > 0 then
                 card.ability.extra.allow = false
-                card.ability.extra.text = 'Inactive!'
+                card.ability.extra.text = localize('machine3')
                 return {
-                    message = 'Machine!',
+                    message = localize('machine1'),
                     colour = G.C.RED
                 }
             end
         end
         if context.end_of_round and context.game_over == false and context.main_eval and not context.blueprint and not card.ability.extra.allow then
             card.ability.extra.allow = true
-            card.ability.extra.text = 'Active!'
+            card.ability.extra.text = localize('machine2')
             return {
                 message = localize('k_reset'),
                 colour = G.C.RED

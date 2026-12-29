@@ -55,7 +55,7 @@ return {
                 text = {
                     {
                         'Once per round:',
-                        'Make all scored {C:attention}non-face{} cards {C:attention}Steel{}'
+                        'Make first {C:attention}3{} scored {C:attention}non-face{} cards {C:attention}Steel{}',
                     }
                 }
             },
@@ -427,6 +427,9 @@ return {
     },
     misc = {
         dictionary = {
+            machine1 = 'Machine!',
+            machine2 = 'ACTIVE!',
+            machine3 = 'INACTIVE!',
             ball_sacrafice = 'Exchange!',
             he_ate_them = 'Bite!',
             he_ate_them2 = 'Eaten!',
