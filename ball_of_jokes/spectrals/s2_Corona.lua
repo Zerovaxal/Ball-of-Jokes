@@ -7,7 +7,9 @@ SMODS.Consumable {
         y = 0
     },
     config = {
-        extra = { seal = 'ballof_c1' },
+        extra = {
+            seal = 'ballof_c1'
+        },
         max_highlighted = 1
     },
     loc_vars = function(self, info_queue, card)

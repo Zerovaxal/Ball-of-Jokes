@@ -5,9 +5,18 @@ SMODS.Seal {
         x = 0,
         y = 0
     },
+    config = {
+        extra = {
+            extra = false
+        }
+    },
     badge_colour = G.C.GREEN,
     calculate = function(self, card, context)
-        if G.GAME.current_round.hands_played == 0 and context.main_scoring and context.cardarea == G.play then
+        if G.GAME.current_round.hands_played == 0 and context.before and context.cardarea == G.play then
+            card.ability.seal.extra.extra = false
+        end
+        if G.GAME.current_round.hands_played == 0 and context.main_scoring and context.cardarea == G.play and not card.ability.seal.extra.extra then
+            card.ability.seal.extra.extra = true
             local allow = false
             local affected = 0
             for i = 1, #context.full_hand do

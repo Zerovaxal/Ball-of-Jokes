@@ -16,6 +16,7 @@ SMODS.Joker {
             flat = 1
         }
     },
+    unlocked = false,
     rarity = 4,
     cost = 20,
     loc_vars = function(self, info_queue, card)

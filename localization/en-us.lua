@@ -284,11 +284,11 @@ return {
                 name = 'YinYang',
                 text = {
                     {
-                        'Played {C:attention}Mult{} cards give {C:chips}+#1#{} Chips',
-                        'for every {C:attention}Bonus{} card in deck',
                         'Played {C:attention}Bonus{} cards give {C:mult}+#3#{} Mult',
                         'for every {C:attention}Mult{} card in deck',
-                        '{C:inactive}(Currently {}{C:chips}+#2#{}{C:inactive} Chips and {}{C:mult}+#4#{}{C:mult} Mult){}'
+                        'Played {C:attention}Mult{} cards give {C:chips}+#1#{} Chips',
+                        'for every {C:attention}Bonus{} card in deck',
+                        '{C:inactive}(Currently {}{C:mult}+#4#{}{C:inactive} Mult and {}{C:chips}+#2#{}{C:inactive} Chips){}'
                     }
                 }
             },
@@ -313,6 +313,9 @@ return {
                         'If you lose subtract {X:mult,C:white}X#2#{} Mult',
                         '{C:inactive}(Currently{} {X:mult,C:white}X#1#{} {C:inactive}Mult){}'
                     }
+                },
+                unlock = {
+                    "{E:1,s:1.3}?????",
                 }
             },
             j_ballof_j102 = {
@@ -324,6 +327,9 @@ return {
                         '{X:mult,C:white}X#3#{} Mult when Mult is multiplied',
                         '{C:inactive,s:0.7}(Excluding Sommers){}'
                     }
+                },
+                unlock = {
+                    "{E:1,s:1.3}?????",
                 }
             },
             j_ballof_j103 = {
@@ -334,6 +340,22 @@ return {
                         'Give {C:attention}Foil{}, {C:attention}Holographic{} or {C:attention}Polychrome{} edition',
                         'to the joker to the right',
                         'at the end of round'
+                    }
+                },
+                unlock = {
+                    "{E:1,s:1.3}?????",
+                }
+            },
+            j_ballof_mj001 = {
+                name = 'TV',
+                text = {
+                    {
+                        'Gain {C:mult}+#3#{} for every boosterpack',
+                        'skipped this round {C:inactive}(#5#){} and',
+                        '{C:chips}+#4#{} Chips for every 6th card',
+                        'in {C:attention}deck{} per hand is played',
+                        'Lose same per discard',
+                        '{C:inactive}(Currently {}{C:mult}+#1#{}{C:inactive} Mult and {}{C:chips}+#2#{}{C:inactive} Chips){}'
                     }
                 }
             }
@@ -365,6 +387,14 @@ return {
                     'Add a {C:green}Virus Seal{}',
                     'to {C:attention}#1#{} selected',
                     'card in your hand'
+                }
+            },
+            c_ballof_s3 = {
+                name = 'Merger',
+                text = {
+                    'Combine jokers',
+                    'into a {C:ballof_merged}Merged{} joker',
+                    '{C:inactive}(Must have room){}'
                 }
             }
         },
